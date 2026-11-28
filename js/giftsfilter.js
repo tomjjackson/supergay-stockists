@@ -1,4 +1,4 @@
-/* giftsfilter 1.0.0 — adds a GIFTS pill to the shop filter menu and filters /shop-all?filter=gifts */
+/* giftsfilter 1.1.0 — adds a GIFTS pill to the shop filter menu and filters /shop-all?filter=gifts */
 (function(){
   var GIFTS = ['link-block-11-sg-giftbox', 'link-block-11-sg-wrapped', 'link-block-duo', 'link-block-family-set'];
   var on = /[?&]filter=gifts/.test(location.search) || location.hash === '#gifts';
@@ -7,7 +7,12 @@
     'html body [data-sg-shop-filters][data-sg-shop-filters]>a.sg-gift-link.is-on{background:rgb(53,51,48)!important;color:rgb(252,249,239)!important;border-color:rgb(53,51,48)!important;border-style:solid!important}' +
     'html body [data-sg-shop-filters][data-sg-shop-filters]>a.sg-gift-link.is-on .sg-gift-star{color:inherit}' +
     'html body.sg-gift-mode .page-content-copy-copy-copy .stacked-content.small>div{display:none!important}' +
-    'html body.sg-gift-mode .page-content-copy-copy-copy .stacked-content.small>div.sg-gift{display:block!important}';
+    'html body.sg-gift-mode .page-content-copy-copy-copy .stacked-content.small>div.sg-gift{display:block!important}' +
+    /* phones: compact pills that wrap instead of a 2-column grid of big buttons */
+    '@media (max-width:767px){html body [data-sg-shop-filters][data-sg-shop-filters][data-sg-shop-filters]{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:8px!important;padding:0 16px!important;margin-top:24px!important}' +
+    'html body [data-sg-shop-filters][data-sg-shop-filters][data-sg-shop-filters]>a{width:auto!important;min-height:0!important;padding:7px 12px!important;font-size:11px!important}' +
+    'html body [data-sg-shop-filters][data-sg-shop-filters][data-sg-shop-filters]>a:first-child{flex:0 0 100%!important;border:0!important;padding:0 0 4px!important}' +
+    'html body [data-sg-shop-filters][data-sg-shop-filters][data-sg-shop-filters] .filter-by{font-size:11px!important}}';
   function style(){
     if (document.getElementById('sg-gift-css')) return;
     var s = document.createElement('style'); s.id = 'sg-gift-css'; s.textContent = css;
@@ -41,6 +46,8 @@
   }
   function filter(){
     if (!on) return;
+    var alls = document.querySelectorAll('.filter-by-menu a.w--current:not(.sg-gift-link)');
+    for (var q = 0; q < alls.length; q++) { alls[q].classList.remove('w--current'); alls[q].removeAttribute('aria-current'); }
     var grid = document.querySelector('.page-content-copy-copy-copy .stacked-content.small');
     if (!grid) return;
     document.body.classList.add('sg-gift-mode');
@@ -58,4 +65,5 @@
   window.addEventListener('load', run);
   setTimeout(run, 1600);
   setTimeout(filter, 3000);
+  setTimeout(filter, 5000);
 })();
