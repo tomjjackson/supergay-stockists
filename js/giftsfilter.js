@@ -1,4 +1,4 @@
-/* giftsfilter 1.1.0 — adds a GIFTS pill to the shop filter menu and filters /shop-all?filter=gifts */
+/* giftsfilter 1.2.0 — adds a GIFTS pill to the shop filter menu and filters /shop-all?filter=gifts */
 (function(){
   var GIFTS = ['link-block-11-sg-giftbox', 'link-block-11-sg-wrapped', 'link-block-duo', 'link-block-family-set'];
   var on = /[?&]filter=gifts/.test(location.search) || location.hash === '#gifts';
@@ -8,11 +8,16 @@
     'html body [data-sg-shop-filters][data-sg-shop-filters]>a.sg-gift-link.is-on .sg-gift-star{color:inherit}' +
     'html body.sg-gift-mode .page-content-copy-copy-copy .stacked-content.small>div{display:none!important}' +
     'html body.sg-gift-mode .page-content-copy-copy-copy .stacked-content.small>div.sg-gift{display:block!important}' +
-    /* phones: compact pills that wrap instead of a 2-column grid of big buttons */
-    '@media (max-width:767px){html body [data-sg-shop-filters][data-sg-shop-filters][data-sg-shop-filters]{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:8px!important;padding:0 16px!important;margin-top:24px!important}' +
-    'html body [data-sg-shop-filters][data-sg-shop-filters][data-sg-shop-filters]>a{width:auto!important;min-height:0!important;padding:7px 12px!important;font-size:11px!important}' +
-    'html body [data-sg-shop-filters][data-sg-shop-filters][data-sg-shop-filters]>a:first-child{flex:0 0 100%!important;border:0!important;padding:0 0 4px!important}' +
-    'html body [data-sg-shop-filters][data-sg-shop-filters][data-sg-shop-filters] .filter-by{font-size:11px!important}}';
+    /* pills match the recipe page filters (.sg-rx-f): 12px, 8px 14px, line-height 1, 8px gaps */
+    'html body [data-sg-shop-filters][data-sg-shop-filters][data-sg-shop-filters]{gap:8px!important}' +
+    'html body [data-sg-shop-filters][data-sg-shop-filters][data-sg-shop-filters]>a{padding:8px 14px!important;line-height:1!important;font-size:12px!important;letter-spacing:.04em!important;min-height:0!important}' +
+    'html body [data-sg-shop-filters][data-sg-shop-filters][data-sg-shop-filters]>a:first-child{border:0!important;padding-left:0!important;padding-right:4px!important}' +
+    'html body [data-sg-shop-filters][data-sg-shop-filters][data-sg-shop-filters] .filter-by{font-size:12px!important;line-height:1!important}' +
+    '@media (max-width:767px){html body [data-sg-shop-filters][data-sg-shop-filters][data-sg-shop-filters]{display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;padding:0 20px!important;margin-top:24px!important}' +
+    'html body [data-sg-shop-filters][data-sg-shop-filters][data-sg-shop-filters]>a{width:auto!important}' +
+    'html body [data-sg-shop-filters][data-sg-shop-filters][data-sg-shop-filters]>a:first-child{flex:0 0 100%!important;justify-content:flex-start!important;padding:0 0 4px!important}}' +
+    /* shop gin card, second photo: Clock Out cocktail */
+    'html body .fire-island-slide-2{background-image:url(https://cdn.prod.website-files.com/6743a03fca6699f616f5d96c/6ad65f51650488c4f9c34505_6ad65f12acadcf5421886803_exec-a6f98cea-8aa7-49aa-8e88-1aa682bd4ccf.png)!important;background-size:cover!important;background-position:50% 50%!important}';
   function style(){
     if (document.getElementById('sg-gift-css')) return;
     var s = document.createElement('style'); s.id = 'sg-gift-css'; s.textContent = css;
