@@ -1,9 +1,13 @@
-/* giftsfilter 1.2.0 — adds a GIFTS pill to the shop filter menu and filters /shop-all?filter=gifts */
+/* giftsfilter 1.3.0 — adds a GIFTS pill to the shop filter menu and filters /shop-all?filter=gifts */
 (function(){
   var GIFTS = ['link-block-11-sg-giftbox', 'link-block-11-sg-wrapped', 'link-block-duo', 'link-block-family-set'];
   var on = /[?&]filter=gifts/.test(location.search) || location.hash === '#gifts';
-  var css = 'html body .filter-by-menu .sg-gift-link .filter-by{display:flex;align-items:center;gap:6px}' +
-    'html body .filter-by-menu .sg-gift-link .sg-gift-star{color:rgb(253,3,66);font-size:11px;line-height:1}' +
+  var bsOn = /[?&]filter=bestsellers/.test(location.search) || location.hash === '#bestsellers';
+  var css = 'html body [data-sg-shop-filters] .sg-gift-link .filter-by,html body [data-sg-shop-filters] .sg-bs-link .filter-by{display:flex!important;align-items:center!important;gap:6px!important}' +
+    'html body [data-sg-shop-filters] .sg-gift-star{color:rgb(253,3,66);font-size:11px;line-height:1}' +
+    /* the FILTER BY label always shows, on every shop page */
+    'html body [data-sg-shop-filters][data-sg-shop-filters][data-sg-shop-filters]>a:first-child{display:flex!important;visibility:visible!important;opacity:1!important;order:-1!important}' +
+    'html body [data-sg-shop-filters][data-sg-shop-filters][data-sg-shop-filters]>a:first-child .filter-by{display:block!important;visibility:visible!important;opacity:1!important}' +
     'html body [data-sg-shop-filters][data-sg-shop-filters]>a.sg-gift-link.is-on{background:rgb(53,51,48)!important;color:rgb(252,249,239)!important;border-color:rgb(53,51,48)!important;border-style:solid!important}' +
     'html body [data-sg-shop-filters][data-sg-shop-filters]>a.sg-gift-link.is-on .sg-gift-star{color:inherit}' +
     'html body.sg-gift-mode .page-content-copy-copy-copy .stacked-content.small>div{display:none!important}' +
@@ -49,7 +53,17 @@
       if (g && b && b.nextSibling !== g) b.parentNode.insertBefore(g, b.nextSibling);
     }
   }
+  /* only the pill for the open view is dark: the site re-marks ALL as current after load */
+  function marks(){
+    if (!on && !bsOn) return;
+    var keep = on ? '.sg-gift-link' : '.sg-bs-link';
+    var cur = document.querySelectorAll('[data-sg-shop-filters] > a.w--current, [data-sg-shop-filters] > a.is-on, [data-sg-shop-filters] > a[aria-current]');
+    for (var q = 0; q < cur.length; q++) { if (!cur[q].matches(keep)) { cur[q].classList.remove('w--current', 'is-on'); cur[q].removeAttribute('aria-current'); } }
+    var k = document.querySelectorAll('[data-sg-shop-filters] > a' + keep);
+    for (var j = 0; j < k.length; j++) { k[j].classList.add('is-on'); k[j].setAttribute('aria-current', 'page'); }
+  }
   function filter(){
+    marks();
     if (!on) return;
     var alls = document.querySelectorAll('.filter-by-menu a.w--current:not(.sg-gift-link)');
     for (var q = 0; q < alls.length; q++) { alls[q].classList.remove('w--current'); alls[q].removeAttribute('aria-current'); }
@@ -71,4 +85,5 @@
   setTimeout(run, 1600);
   setTimeout(filter, 3000);
   setTimeout(filter, 5000);
+  setTimeout(marks, 8000);
 })();
