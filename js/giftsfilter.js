@@ -1,4 +1,4 @@
-/* giftsfilter 1.4.0 — adds a GIFTS pill to the shop filter menu and filters /shop-all?filter=gifts */
+/* giftsfilter 1.5.0 — adds a GIFTS pill to the shop filter menu and filters /shop-all?filter=gifts */
 (function(){
   var GIFTS = ['link-block-11-sg-giftbox', 'link-block-11-sg-wrapped', 'link-block-duo', 'link-block-family-set'];
   var on = /[?&]filter=gifts/.test(location.search) || location.hash === '#gifts';
@@ -88,11 +88,34 @@
     var h = document.querySelector('.page-content-copy-copy-copy h1.heading.extra-large');
     if (h && !h.getAttribute('data-sg-gift')) { h.setAttribute('data-sg-gift', '1'); h.textContent = 'Gifts →'; }
   }
-  function run(){ style(); addLabel(); filter(); }
+  /* keep the FILTER BY label clear of the fixed header: on Shop All (phone) it sat underneath.
+     Checks what is drawn on top of the label; if it is a fixed/sticky header, push the row below it. */
+  function clearHeader(){
+    var fl = document.querySelector('[data-sg-shop-filters] > .sg-fl'); if (!fl) return;
+    var menu = fl.parentNode;
+    if ((window.scrollY || 0) > 4 || window.innerWidth > 767) return;
+    if (menu.__sgPad) { menu.style.removeProperty('margin-top'); menu.__sgPad = 0; }
+    var r = fl.getBoundingClientRect(); if (!r.height) return;
+    var hit = document.elementFromPoint(Math.max(2, r.left + 4), r.top + r.height / 2);
+    if (!hit || menu.contains(hit)) return;
+    var el = hit, cover = null;
+    while (el && el !== document.body) { var pos = getComputedStyle(el).position; if (pos === 'fixed' || pos === 'sticky') { cover = el; break; } el = el.parentElement; }
+    if (!cover) return;
+    var cr = cover.getBoundingClientRect();
+    if (cr.top > 120 || cr.height > Math.min(220, window.innerHeight * 0.35)) return;   /* a top header bar, not a popup or overlay */
+    var need = cr.bottom + 20 - r.top; if (need <= 0) return;
+    var base = parseFloat(getComputedStyle(menu).marginTop) || 0;
+    menu.style.setProperty('margin-top', Math.ceil(base + need) + 'px', 'important'); menu.__sgPad = 1;
+  }
+  function run(){ style(); addLabel(); filter(); clearHeader(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
   window.addEventListener('load', run);
   setTimeout(run, 1600);
   setTimeout(filter, 3000);
   setTimeout(filter, 5000);
   setTimeout(marks, 8000);
+  setTimeout(clearHeader, 3000);
+  /* again after a tap (the age check closing, a menu closing) */
+  document.addEventListener('click', function(){ setTimeout(clearHeader, 450); }, true);
+  var rz; window.addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(clearHeader, 200); });
 })();
