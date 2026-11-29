@@ -1,13 +1,14 @@
-/* giftsfilter 1.3.0 — adds a GIFTS pill to the shop filter menu and filters /shop-all?filter=gifts */
+/* giftsfilter 1.4.0 — adds a GIFTS pill to the shop filter menu and filters /shop-all?filter=gifts */
 (function(){
   var GIFTS = ['link-block-11-sg-giftbox', 'link-block-11-sg-wrapped', 'link-block-duo', 'link-block-family-set'];
   var on = /[?&]filter=gifts/.test(location.search) || location.hash === '#gifts';
   var bsOn = /[?&]filter=bestsellers/.test(location.search) || location.hash === '#bestsellers';
   var css = 'html body [data-sg-shop-filters] .sg-gift-link .filter-by,html body [data-sg-shop-filters] .sg-bs-link .filter-by{display:flex!important;align-items:center!important;gap:6px!important}' +
     'html body [data-sg-shop-filters] .sg-gift-star{color:rgb(253,3,66);font-size:11px;line-height:1}' +
-    /* the FILTER BY label always shows, on every shop page */
-    'html body [data-sg-shop-filters][data-sg-shop-filters][data-sg-shop-filters]>a:first-child{display:flex!important;visibility:visible!important;opacity:1!important;order:-1!important}' +
-    'html body [data-sg-shop-filters][data-sg-shop-filters][data-sg-shop-filters]>a:first-child .filter-by{display:block!important;visibility:visible!important;opacity:1!important}' +
+    /* FILTER BY label: our own element, first in the row, on every shop page (the Webflow one hides on some phones) */
+    'html body [data-sg-shop-filters] > a.sg-fl-orig{display:none!important}' +
+    'html body [data-sg-shop-filters][data-sg-shop-filters][data-sg-shop-filters] > .sg-fl{display:flex!important;align-items:center;flex:0 0 auto;margin:0;padding:8px 4px 8px 0;font-size:12px;line-height:1;letter-spacing:.04em;text-transform:uppercase;color:rgb(53,51,48);white-space:nowrap;visibility:visible;opacity:1}' +
+    '@media (max-width:767px){html body [data-sg-shop-filters][data-sg-shop-filters][data-sg-shop-filters] > .sg-fl{flex:0 0 100%!important;padding:0 0 4px!important}}' +
     'html body [data-sg-shop-filters][data-sg-shop-filters]>a.sg-gift-link.is-on{background:rgb(53,51,48)!important;color:rgb(252,249,239)!important;border-color:rgb(53,51,48)!important;border-style:solid!important}' +
     'html body [data-sg-shop-filters][data-sg-shop-filters]>a.sg-gift-link.is-on .sg-gift-star{color:inherit}' +
     'html body.sg-gift-mode .page-content-copy-copy-copy .stacked-content.small>div{display:none!important}' +
@@ -31,6 +32,14 @@
     var menus = document.querySelectorAll('.filter-by-menu, [data-sg-shop-filters]');
     for (var m = 0; m < menus.length; m++) {
       var menu = menus[m];
+      if (!menu.querySelector('.sg-fl')) {
+        var orig = menu.firstElementChild;
+        var fl = document.createElement('div'); fl.className = 'sg-fl';
+        var tf = orig && orig.querySelector('.filter-by'); if (tf) fl.style.fontFamily = getComputedStyle(tf).fontFamily;
+        fl.textContent = 'FILTER BY \u2192';
+        if (orig && /filter\s*by/i.test(orig.textContent)) orig.classList.add('sg-fl-orig');
+        menu.insertBefore(fl, menu.firstChild);
+      }
       if (menu.querySelector('.sg-gift-link')) continue;
       var all = menu.querySelector('a[href="/shop-all"], a[href$="supergayspirits.com/shop-all"]');
       if (!all) continue;
