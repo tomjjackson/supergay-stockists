@@ -1,0 +1,98 @@
+/* whatweare 1.0.0: homepage "What we are" as a scroll story (desktop + phone).
+   Reuses the section's own videos/photo. Each row: the line turns pink, its video fades in, its sentence rises in. */
+(function(){
+  if (location.pathname !== '/') return;
+  var ITEMS = [
+    { k: 'handcrafted', t: 'Handcrafted', p: 'We make Supergay in small batches in New York. Every run gets tasted before it goes in a bottle.' },
+    { k: 'organic', t: 'Organic', p: 'Our vodka starts with 100% organic corn and gets filtered through coconut charcoal. That’s why it’s so smooth.' },
+    { k: 'queer-owned', t: 'Queer-Owned', p: 'Supergay is queer-owned and NGLCC certified. We started it in 2020 to make the drinks our friends actually want.' },
+    { k: 'brooklyn-made', t: 'Brooklyn-Made', p: 'Founded in Brooklyn and still run from here. Now poured in bars and shops across 20 states and Australia.' }
+  ];
+  var css =
+  '.sgw{position:relative;background:#FCF9EF;color:#353330;border-top:1px dashed #353330}' +
+  '.sgw-pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:96px 56px 56px;box-sizing:border-box;align-items:stretch}' +
+  '.sgw-media{position:relative;border:1px dashed #353330;border-radius:24px;padding:6px;box-sizing:border-box;min-height:0}' +
+  '.sgw-stack{position:relative;width:100%;height:100%;border-radius:18px;overflow:hidden;background:#353330}' +
+  '.sgw-m{position:absolute;inset:0;opacity:0;transition:opacity .6s ease}' +
+  '.sgw-m.on{opacity:1}' +
+  '.sgw-m>.w-background-video,.sgw-m>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;border-radius:0!important}' +
+  '.sgw-m video,.sgw-m>img{width:100%!important;height:100%!important;object-fit:cover!important}' +
+  '.sgw-h{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);margin:0;text-align:center;font:700 clamp(40px,5.2vw,84px)/1 Generalsans,Arial,sans-serif;letter-spacing:-.02em;text-transform:uppercase;color:#FCF9EF;text-shadow:0 2px 24px rgba(0,0,0,.35);pointer-events:none;z-index:2}' +
+  '.sgw-side{display:flex;flex-direction:column;justify-content:space-between;min-height:0}' +
+  '.sgw-list{list-style:none;margin:0;padding:0}' +
+  '.sgw-list li{display:flex;align-items:center;gap:16px;font:400 clamp(30px,3.4vw,54px)/1.12 Testfeijoa,Georgia,serif;text-transform:uppercase;letter-spacing:-.01em;color:rgba(53,51,48,.28);transition:color .4s ease;cursor:pointer}' +
+  '.sgw-list li.on{color:#CB4A66}' +
+  '.sgw-n{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:1.05em;height:1.05em;border:1.5px solid currentColor;border-radius:50%;font:500 .42em/1 Generalsans,Arial,sans-serif}' +
+  '.sgw-foot{position:relative}' +
+  '.sgw-ps{position:relative;min-height:5.6em;font:400 clamp(20px,1.9vw,30px)/1.3 Testfeijoa,Georgia,serif}' +
+  '.sgw-p{position:absolute;left:0;right:0;bottom:0;margin:0;opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .5s ease}' +
+  '.sgw-p.on{opacity:1;transform:none}' +
+  '.sgw-btn{display:inline-block;margin-top:28px;padding:12px 32px;border:2px solid #353330;border-radius:999px;background:#FCF9EF;color:#353330;font:700 16px/1 Generalsans,Arial,sans-serif;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s}' +
+  '.sgw-btn:hover{background:#353330;color:#FCF9EF}' +
+  '.sgw-dots{display:none}' +
+  '@media (max-width:767px){' +
+    '.sgw-pin{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:18px;padding:84px 20px 24px}' +
+    '.sgw-h{font-size:clamp(34px,10vw,48px)}' +
+    '.sgw-list li{font-size:clamp(20px,6vw,28px);gap:10px}' +
+    '.sgw-ps{min-height:4.2em;font-size:17px;margin-top:14px}' +
+    '.sgw-btn{margin-top:16px;padding:10px 26px;font-size:14px}' +
+  '}' +
+  '@media (prefers-reduced-motion:reduce){.sgw-m,.sgw-p,.sgw-list li{transition:none}}';
+
+  function build(){
+    var old = document.querySelector('body>.container .content-wrapper.buttons');
+    if (!old || document.querySelector('.sgw')) return;
+    var rows = old.querySelectorAll('.button-row');
+    var media = {}, shop = null;
+    for (var i = 0; i < rows.length; i++) {
+      var b = rows[i].querySelector('a.button'); if (!b) continue;
+      var key = b.textContent.trim().toLowerCase().replace(/\s+/g, '-');
+      var m = rows[i].querySelector('.preview-wrapper > .w-background-video, .preview-wrapper > img');
+      if (/shop/.test(key)) { shop = b.getAttribute('href') || '/shop-all'; continue; }
+      if (m) { media[key] = m; media['#' + i] = m; }
+    }
+    var s = document.createElement('style'); s.id = 'sgw-css'; s.textContent = css; document.head.appendChild(s);
+    var sec = document.createElement('section'); sec.className = 'sgw'; sec.setAttribute('aria-label', 'What we are');
+    sec.style.height = (ITEMS.length * 100) + 'vh';
+    var html = '<div class="sgw-pin"><div class="sgw-media"><div class="sgw-stack">';
+    for (var j = 0; j < ITEMS.length; j++) html += '<div class="sgw-m" data-i="' + j + '"></div>';
+    html += '<h2 class="sgw-h">What we are</h2></div></div><div class="sgw-side"><ol class="sgw-list">';
+    for (j = 0; j < ITEMS.length; j++) html += '<li data-i="' + j + '"><span class="sgw-n">' + (j + 1) + '</span>' + ITEMS[j].t + '</li>';
+    html += '</ol><div class="sgw-foot"><div class="sgw-ps">';
+    for (j = 0; j < ITEMS.length; j++) html += '<p class="sgw-p" data-i="' + j + '">' + ITEMS[j].p + '</p>';
+    html += '</div><a class="sgw-btn" href="' + (shop || '/shop-all') + '">Shop all</a></div></div></div>';
+    sec.innerHTML = html;
+    var slots = sec.querySelectorAll('.sgw-m');
+    for (j = 0; j < ITEMS.length; j++) { var el = media[ITEMS[j].k] || media['#' + j]; if (el) slots[j].appendChild(el); }
+    var host = old.closest('body>.container') || old.parentNode;
+    if (host.firstElementChild === old || host === old.parentNode) host.parentNode.insertBefore(sec, host); else old.parentNode.insertBefore(sec, old);
+    old.style.display = 'none';
+
+    var lis = sec.querySelectorAll('.sgw-list li'), ps = sec.querySelectorAll('.sgw-p'), cur = -1;
+    function vid(j){ return slots[j].querySelector('video'); }
+    function set(n){
+      if (n === cur) return; cur = n;
+      for (var k = 0; k < ITEMS.length; k++) {
+        var on = k === n;
+        slots[k].classList.toggle('on', on); lis[k].classList.toggle('on', on); ps[k].classList.toggle('on', on);
+        var v = vid(k); if (v) { if (on) { v.muted = true; var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); } else v.pause(); }
+      }
+    }
+    function update(){
+      var r = sec.getBoundingClientRect(), vh = window.innerHeight;
+      var span = Math.max(1, r.height - vh), p = Math.min(1, Math.max(0, -r.top / span));
+      set(Math.min(ITEMS.length - 1, Math.floor(p * ITEMS.length)));
+    }
+    /* tap a line to jump to it */
+    for (j = 0; j < lis.length; j++) lis[j].addEventListener('click', function(){
+      var n = +this.getAttribute('data-i'), r = sec.getBoundingClientRect(), span = r.height - window.innerHeight;
+      window.scrollTo({ top: window.scrollY + r.top + span * (n + 0.5) / ITEMS.length, behavior: 'smooth' });
+    });
+    var raf = 0;
+    window.addEventListener('scroll', function(){ if (!raf) raf = requestAnimationFrame(function(){ raf = 0; update(); }); }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+  window.addEventListener('load', build);
+})();
