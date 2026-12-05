@@ -1,12 +1,12 @@
-/* whatweare 1.4.3: homepage "What we are" as a scroll story (desktop + phone).
+/* whatweare 1.4.4: homepage "What we are" as a scroll story (desktop + phone).
    Reuses the section's own videos/photo. Each row: the line turns pink, its video fades in, its sentence rises in. */
 (function(){
   if (location.pathname !== '/') return;
   var ITEMS = [
     { k: 'handcrafted', t: 'Handcrafted', p: 'We make Supergay in small batches, by hand, at our distillery in New York.' },
-    { k: 'organic', t: 'Organic', p: 'Our vodka starts with 100% organic corn and gets filtered through coconut charcoal. That’s why it’s so smooth.' },
-    { k: 'queer-owned', t: 'Queer-Owned', p: 'Supergay is queer-owned and NGLCC certified. We started it in 2020 to make the drinks our friends actually want.' },
-    { k: 'brooklyn-made', t: 'Brooklyn-Made', p: 'Founded in Brooklyn and still run from here. Now poured in bars and shops across 20 states and Australia.' }
+    { k: 'organic', t: 'Organic', p: 'Our vodka starts with 100% organic corn and gets filtered through coconut charcoal.' },
+    { k: 'queer-owned', t: 'Queer-Owned', p: 'Supergay is queer-owned and NGLCC certified. We started it in 2020 with the goal of making spirits our community would love.' },
+    { k: 'brooklyn-made', t: 'Brooklyn-Made', p: 'Founded in Brooklyn and made from here. Now poured in bars and shops far and wide.' }
   ];
   var css =
   '.sgw{position:relative;z-index:2;isolation:isolate;background:#FCF9EF;color:#353330;border-top:1px dashed #353330}' +
