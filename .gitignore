@@ -1,1 +1,5 @@
 __pycache__/
+
+# large videos live in branch media-archive and older pinned commits (jsDelivr 50 MB limit)
+img/home/gin-martini*.mp4
+img/about/about*.mp4
