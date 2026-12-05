@@ -4,7 +4,7 @@
 !function(){if("/"!=location.pathname||new Date>=new Date("2027-01-02T05:00:00Z"))return;var I="https://cdn.jsdelivr.net/gh/tomjjackson/supergay-stockists@9644184c8d19/img/hero/holiday-duo-landscape-v2.jpg",s=document.createElement("style");s.id="sg-holiday-hero";s.textContent="@media (min-width:992px){.hero-video-container .background-video{background:#c9dcf0 url("+I+") 68% 50%/cover no-repeat!important}.hero-video-container .background-video>video{visibility:hidden!important}html body .hero-section{position:relative}html body .hero-section .div-block-572{right:46%!important;bottom:30%!important;width:auto!important}html body .hero-section .div-block-572 .hero-logo{max-width:400px!important;width:400px}html body .hero-section .div-block-572 .sg-hero-alt{width:300px!important;max-width:300px!important}html body .hero-section .sg-mh{display:flex;position:absolute;left:0;right:46%;top:58%;z-index:6;flex-direction:column;align-items:center;gap:24px;pointer-events:none}html body .hero-section .sg-mh h2{margin:0;text-align:center;font:500 clamp(33px,3.45vw,54px)/1.05 Testfeijoa,Georgia,serif;letter-spacing:-.5px;color:#fcf9ef;text-shadow:0 2px 18px rgba(0,0,0,.35)}html body .hero-section .sg-mh a{pointer-events:auto;display:block;padding:14px 40px;border:2px solid #353330;border-radius:999px;background:#fcf9ef;color:#cb4a66;font:500 20px/1 Generalsans,Arial,sans-serif;text-transform:uppercase;text-decoration:none}html body .hero-section .sg-mh{transition:opacity .4s ease}html.sg-hs body .hero-section .sg-mh{opacity:0!important}html.sg-hs body .hero-section .sg-mh a{pointer-events:none!important}}";(document.head||document.documentElement).appendChild(s);function p(){if(innerWidth<992)return;var v=document.querySelector(".hero-video-container .background-video>video");if(v)try{v.pause();v.removeAttribute("autoplay")}catch(e){}}"loading"==document.readyState?document.addEventListener("DOMContentLoaded",p):p();addEventListener("load",p);function f(){document.documentElement.classList.toggle("sg-hs",(window.scrollY||0)>40)}addEventListener("scroll",f,{passive:!0});f()}();
 
 /* What we are scroll story: source js/whatweare.js */
-/* whatweare 1.4.1: homepage "What we are" as a scroll story (desktop + phone).
+/* whatweare 1.4.2: homepage "What we are" as a scroll story (desktop + phone).
    Reuses the section's own videos/photo. Each row: the line turns pink, its video fades in, its sentence rises in. */
 (function(){
   if (location.pathname !== '/') return;
@@ -25,7 +25,7 @@
   '.sgw-m video,.sgw-m>img{width:100%!important;height:100%!important;object-fit:cover!important}' +
   '.sgw-h{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);margin:0;text-align:center;font:700 clamp(40px,5.2vw,84px)/1 Generalsans,Arial,sans-serif;letter-spacing:-.02em;text-transform:uppercase;color:#FCF9EF;text-shadow:0 2px 24px rgba(0,0,0,.35);pointer-events:none;z-index:2}' +
   '.sgw-side{display:flex;flex-direction:column;justify-content:space-between;min-height:0}' +
-  '.sgw-list{list-style:none;margin:0;padding:0}' +
+  '.sgw-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}' +
   '.sgw-list li{display:flex;align-items:center;gap:16px;font:500 22px/1.2 Testfeijoa,Georgia,serif;text-transform:none;letter-spacing:-.24px;color:rgba(53,51,48,.28);transition:color .4s ease;cursor:pointer}' +
   '.sgw-list li.on{color:#CB4A66}' +
   '.sgw-n{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1.5px solid currentColor;border-radius:50%;font:600 15px/1 Generalsans,Arial,sans-serif}' +
@@ -37,7 +37,7 @@
   '.sgw-btn:hover{background:#353330;color:#FCF9EF}' +
   '.sgw-dots{display:none}html body.sgw-in .footer-inner .div-block-58{visibility:hidden!important}' +
   '@media (max-width:767px){' +
-    '.sgw-pin{height:auto;grid-template-columns:1fr;grid-template-rows:auto auto;gap:18px;padding:48px 20px 32px}.sgw-media{aspect-ratio:auto;height:auto}.sgw-stack{height:auto;aspect-ratio:4/5;min-height:300px}@supports not (aspect-ratio:1){.sgw-stack{height:110vw}}.sgw-list li{padding:5px 0}.sgw-n{width:30px;height:30px;font-size:15px}' +
+    '.sgw-pin{height:auto;grid-template-columns:1fr;grid-template-rows:auto auto;gap:18px;padding:48px 20px 32px}.sgw-media{aspect-ratio:auto;height:auto}.sgw-stack{height:auto;aspect-ratio:4/5;min-height:300px}@supports not (aspect-ratio:1){.sgw-stack{height:110vw}}.sgw-list{gap:12px}.sgw-list li{padding:0}.sgw-n{width:30px;height:30px;font-size:15px}' +
     '.sgw-h{font-size:clamp(34px,10vw,48px)}' +
     '.sgw-list li{font-size:22px;gap:12px}' +
     '.sgw-ps{min-height:4.2em;font-size:17px;margin-top:14px}' +
@@ -65,7 +65,7 @@
     for (j = 0; j < ITEMS.length; j++) html += '<li data-i="' + j + '"><span class="sgw-n">' + (j + 1) + '</span>' + ITEMS[j].t + '</li>';
     html += '</ol><div class="sgw-foot"><div class="sgw-ps">';
     for (j = 0; j < ITEMS.length; j++) html += '<p class="sgw-p" data-i="' + j + '">' + ITEMS[j].p + '</p>';
-    html += '</div><a class="sgw-btn" href="' + (shop || '/shop-all') + '">Shop all</a></div></div></div>';
+    html += '</div></div></div></div>';
     sec.innerHTML = html;
     var slots = sec.querySelectorAll('.sgw-m');
     for (j = 0; j < ITEMS.length; j++) { var el = media[ITEMS[j].k] || media['#' + j]; if (el) slots[j].appendChild(el); }
