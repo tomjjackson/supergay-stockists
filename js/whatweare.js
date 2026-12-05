@@ -1,4 +1,4 @@
-/* whatweare 1.1.0: homepage "What we are" as a scroll story (desktop + phone).
+/* whatweare 1.1.1: homepage "What we are" as a scroll story (desktop + phone).
    Reuses the section's own videos/photo. Each row: the line turns pink, its video fades in, its sentence rises in. */
 (function(){
   if (location.pathname !== '/') return;
@@ -13,7 +13,7 @@
   '.sgw-pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:96px 56px 56px;box-sizing:border-box;align-items:stretch}' +
   '.sgw-media{position:relative;border:1px dashed #353330;border-radius:24px;padding:6px;box-sizing:border-box;min-height:0}' +
   '.sgw-stack{position:relative;width:100%;height:100%;border-radius:18px;overflow:hidden;background:#353330}' +
-  '.sgw-m{position:absolute;inset:0;opacity:0;transition:opacity .6s ease}' +
+  '.sgw-m{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity .6s ease}.sgw-m video{z-index:0!important}' +
   '.sgw-m.on{opacity:1}' +
   '.sgw-m>.w-background-video,.sgw-m>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;border-radius:0!important}' +
   '.sgw-m video,.sgw-m>img{width:100%!important;height:100%!important;object-fit:cover!important}' +
@@ -67,6 +67,12 @@
     var host = old.closest('body>.container') || old.parentNode;
     if (host.firstElementChild === old || host === old.parentNode) host.parentNode.insertBefore(sec, host); else old.parentNode.insertBefore(sec, old);
     old.style.display = 'none';
+    /* the home spacing script measures the gap above the About section; it can't measure this tall pinned section,
+       so take that one entry out and set the gap here */
+    var L = window.__sgL;
+    if (L && L.splice) for (var q = L.length - 1; q >= 0; q--) if (L[q][1] === 'body>.section-10') L.splice(q, 1);
+    var nx = document.querySelector('body>.section-10');
+    if (nx) nx.style.setProperty('margin-top', '0px', 'important');
 
     var lis = sec.querySelectorAll('.sgw-list li'), ps = sec.querySelectorAll('.sgw-p'), cur = -1;
     function vid(j){ return slots[j].querySelector('video'); }
