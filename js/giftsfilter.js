@@ -1,4 +1,4 @@
-/* giftsfilter 1.5.0 — adds a GIFTS pill to the shop filter menu and filters /shop-all?filter=gifts */
+/* giftsfilter 1.6.0 — adds a GIFTS pill to the shop filter menu and filters /shop-all?filter=gifts */
 (function(){
   var GIFTS = ['link-block-11-sg-giftbox', 'link-block-11-sg-wrapped', 'link-block-duo', 'link-block-family-set'];
   var on = /[?&]filter=gifts/.test(location.search) || location.hash === '#gifts';
@@ -107,7 +107,31 @@
     var base = parseFloat(getComputedStyle(menu).marginTop) || 0;
     menu.style.setProperty('margin-top', Math.ceil(base + need) + 'px', 'important'); menu.__sgPad = 1;
   }
-  function run(){ style(); addLabel(); filter(); clearHeader(); }
+  /* Card photo sliders on phones: Webflow only reacts to a fast flick, and the slider sits inside a link,
+     so a normal drag either does nothing or opens the product. Any sideways drag over 25px now changes the
+     photo (via the slider's own arrows), and a plain tap still opens the product. */
+  function swipes(){
+    var sl = document.querySelectorAll('.w-slider');
+    for (var i = 0; i < sl.length; i++) (function(s){
+      if (s.__sgSwipe) return; s.__sgSwipe = 1;
+      var m = s.querySelector('.w-slider-mask'); if (!m) return;
+      var x0 = 0, y0 = 0, dx = 0, dy = 0, on = false, swiped = 0;
+      m.addEventListener('touchstart', function(e){ var t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; dx = dy = 0; on = true; e.stopPropagation(); }, { capture: true, passive: true });
+      m.addEventListener('touchmove', function(e){ if (!on) return; var t = e.touches[0]; dx = t.clientX - x0; dy = t.clientY - y0; e.stopPropagation(); }, { capture: true, passive: true });
+      m.addEventListener('touchend', function(e){
+        if (!on) return; on = false; e.stopPropagation();
+        if (Math.abs(dx) > 25 && Math.abs(dx) > Math.abs(dy)) {
+          var b = s.querySelector(dx < 0 ? '.w-slider-arrow-right' : '.w-slider-arrow-left');
+          if (b) { swiped = Date.now(); b.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); }
+        }
+      }, { capture: true, passive: true });
+      m.addEventListener('touchcancel', function(){ on = false; }, { capture: true, passive: true });
+      /* a swipe is not a tap: stop the card link from opening */
+      s.addEventListener('click', function(e){ if (Date.now() - swiped < 600 && !e.target.closest('.w-slider-arrow-left, .w-slider-arrow-right')) { e.preventDefault(); e.stopPropagation(); } }, true);
+      var a = s.closest('a'); if (a) a.addEventListener('click', function(e){ if (Date.now() - swiped < 600) e.preventDefault(); }, true);
+    })(sl[i]);
+  }
+  function run(){ style(); addLabel(); filter(); clearHeader(); swipes(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
   window.addEventListener('load', run);
   setTimeout(run, 1600);
