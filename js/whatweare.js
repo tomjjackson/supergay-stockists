@@ -1,4 +1,4 @@
-/* whatweare 1.2.0: homepage "What we are" as a scroll story (desktop + phone).
+/* whatweare 1.3.0: homepage "What we are" as a scroll story (desktop + phone).
    Reuses the section's own videos/photo. Each row: the line turns pink, its video fades in, its sentence rises in. */
 (function(){
   if (location.pathname !== '/') return;
@@ -10,7 +10,7 @@
   ];
   var css =
   '.sgw{position:relative;z-index:2;isolation:isolate;background:#FCF9EF;color:#353330;border-top:1px dashed #353330;border-bottom:1px dashed #353330}' +
-  '.sgw-pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:96px 56px 56px;box-sizing:border-box;align-items:stretch}' +
+  '.sgw-pin{position:relative;height:min(88vh,820px);display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:96px 56px 56px;box-sizing:border-box;align-items:stretch}' +
   '.sgw-media{position:relative;border:1px dashed #353330;border-radius:24px;padding:6px;box-sizing:border-box;min-height:0}' +
   '.sgw-stack{position:relative;width:100%;height:100%;border-radius:18px;overflow:hidden;background:#353330}' +
   '.sgw-m{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity .6s ease}.sgw-m video{z-index:0!important}' +
@@ -22,7 +22,7 @@
   '.sgw-list{list-style:none;margin:0;padding:0}' +
   '.sgw-list li{display:flex;align-items:center;gap:16px;font:400 clamp(15px,1.7vw,27px)/1.3 Testfeijoa,Georgia,serif;text-transform:uppercase;letter-spacing:-.01em;color:rgba(53,51,48,.28);transition:color .4s ease;cursor:pointer}' +
   '.sgw-list li.on{color:#CB4A66}' +
-  '.sgw-n{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:1.05em;height:1.05em;border:1.5px solid currentColor;border-radius:50%;font:500 .42em/1 Generalsans,Arial,sans-serif}' +
+  '.sgw-n{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1.5px solid currentColor;border-radius:50%;font:600 15px/1 Generalsans,Arial,sans-serif}' +
   '.sgw-foot{position:relative}' +
   '.sgw-ps{position:relative;min-height:5.6em;font:400 clamp(20px,1.9vw,30px)/1.3 Testfeijoa,Georgia,serif}' +
   '.sgw-p{position:absolute;left:0;right:0;bottom:0;margin:0;opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .5s ease}' +
@@ -31,7 +31,7 @@
   '.sgw-btn:hover{background:#353330;color:#FCF9EF}' +
   '.sgw-dots{display:none}html body.sgw-in .footer-inner .div-block-58{visibility:hidden!important}' +
   '@media (max-width:767px){' +
-    '.sgw-pin{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:18px;padding:84px 20px 24px}' +
+    '.sgw-pin{height:auto;grid-template-columns:1fr;grid-template-rows:auto auto;gap:18px;padding:48px 20px 32px}.sgw-media{aspect-ratio:4/5}.sgw-list li{padding:4px 0}.sgw-n{width:30px;height:30px;font-size:15px}' +
     '.sgw-h{font-size:clamp(34px,10vw,48px)}' +
     '.sgw-list li{font-size:clamp(14px,3.8vw,16px);gap:8px}' +
     '.sgw-ps{min-height:4.2em;font-size:17px;margin-top:14px}' +
@@ -53,7 +53,6 @@
     }
     var s = document.createElement('style'); s.id = 'sgw-css'; s.textContent = css; document.head.appendChild(s);
     var sec = document.createElement('section'); sec.className = 'sgw'; sec.setAttribute('aria-label', 'What we are');
-    sec.style.height = (ITEMS.length * 100) + 'vh';
     var html = '<div class="sgw-pin"><div class="sgw-media"><div class="sgw-stack">';
     for (var j = 0; j < ITEMS.length; j++) html += '<div class="sgw-m" data-i="' + j + '"></div>';
     html += '</div></div><div class="sgw-side"><ol class="sgw-list">';
@@ -96,21 +95,19 @@
     }
     function update(){
       var r = sec.getBoundingClientRect(), vh = window.innerHeight;
-      var span = Math.max(1, r.height - vh), p = Math.min(1, Math.max(0, -r.top / span));
       document.body.classList.toggle('sgw-in', r.top < vh && r.bottom > 0);
-      set(Math.min(ITEMS.length - 1, Math.floor(p * ITEMS.length)));
     }
-    /* hover a line to switch to it (mouse) */
-    for (j = 0; j < lis.length; j++) lis[j].addEventListener('mouseenter', function(){ set(+this.getAttribute('data-i')); });
-    /* tap a line to jump to it */
-    for (j = 0; j < lis.length; j++) lis[j].addEventListener('click', function(){
-      var n = +this.getAttribute('data-i'), r = sec.getBoundingClientRect(), span = r.height - window.innerHeight;
-      window.scrollTo({ top: window.scrollY + r.top + span * (n + 0.5) / ITEMS.length, behavior: 'smooth' });
-    });
+    /* click or tap a line to switch to it; hover also switches on desktop */
+    for (j = 0; j < lis.length; j++) {
+      lis[j].addEventListener('click', function(){ set(+this.getAttribute('data-i')); });
+      lis[j].addEventListener('mouseenter', function(){ if (window.matchMedia('(hover: hover)').matches) set(+this.getAttribute('data-i')); });
+      lis[j].setAttribute('role', 'button'); lis[j].setAttribute('tabindex', '0');
+      lis[j].addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); set(+this.getAttribute('data-i')); } });
+    }
     var raf = 0;
     window.addEventListener('scroll', function(){ if (!raf) raf = requestAnimationFrame(function(){ raf = 0; update(); }); }, { passive: true });
     window.addEventListener('resize', update);
-    update();
+    set(0); update();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
   window.addEventListener('load', build);
