@@ -1,4 +1,4 @@
-/* whatweare 1.1.1: homepage "What we are" as a scroll story (desktop + phone).
+/* whatweare 1.1.2: homepage "What we are" as a scroll story (desktop + phone).
    Reuses the section's own videos/photo. Each row: the line turns pink, its video fades in, its sentence rises in. */
 (function(){
   if (location.pathname !== '/') return;
@@ -67,10 +67,12 @@
     var host = old.closest('body>.container') || old.parentNode;
     if (host.firstElementChild === old || host === old.parentNode) host.parentNode.insertBefore(sec, host); else old.parentNode.insertBefore(sec, old);
     old.style.display = 'none';
+    /* the old block's container now holds nothing visible: hide it so it adds no gap */
+    if (host !== old.parentNode || host.children.length === 1) host.style.setProperty('display', 'none', 'important');
     /* the home spacing script measures the gap above the About section; it can't measure this tall pinned section,
        so take that one entry out and set the gap here */
     var L = window.__sgL;
-    if (L && L.splice) for (var q = L.length - 1; q >= 0; q--) if (L[q][1] === 'body>.section-10') L.splice(q, 1);
+    if (L && L.splice) for (var q = L.length - 1; q >= 0; q--) if (/^body>\.(section-10|container)$/.test(L[q][1]) || /^body>\.container /.test(L[q][0])) L.splice(q, 1);
     var nx = document.querySelector('body>.section-10');
     if (nx) nx.style.setProperty('margin-top', '0px', 'important');
 

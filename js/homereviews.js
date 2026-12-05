@@ -4,7 +4,7 @@
 !function(){if("/"!=location.pathname||new Date>=new Date("2027-01-02T05:00:00Z"))return;var I="https://cdn.jsdelivr.net/gh/tomjjackson/supergay-stockists@9644184c8d19/img/hero/holiday-duo-landscape-v2.jpg",s=document.createElement("style");s.id="sg-holiday-hero";s.textContent="@media (min-width:992px){.hero-video-container .background-video{background:#c9dcf0 url("+I+") 68% 50%/cover no-repeat!important}.hero-video-container .background-video>video{visibility:hidden!important}html body .hero-section{position:relative}html body .hero-section .div-block-572{right:46%!important;bottom:30%!important;width:auto!important}html body .hero-section .div-block-572 .hero-logo{max-width:400px!important;width:400px}html body .hero-section .div-block-572 .sg-hero-alt{width:300px!important;max-width:300px!important}html body .hero-section .sg-mh{display:flex;position:absolute;left:0;right:46%;top:58%;z-index:6;flex-direction:column;align-items:center;gap:24px;pointer-events:none}html body .hero-section .sg-mh h2{margin:0;text-align:center;font:500 clamp(44px,4.6vw,72px)/1.05 Testfeijoa,Georgia,serif;letter-spacing:-.5px;color:#fcf9ef;text-shadow:0 2px 18px rgba(0,0,0,.35)}html body .hero-section .sg-mh a{pointer-events:auto;display:block;padding:14px 40px;border:2px solid #353330;border-radius:999px;background:#fcf9ef;color:#cb4a66;font:500 20px/1 Generalsans,Arial,sans-serif;text-transform:uppercase;text-decoration:none}}";(document.head||document.documentElement).appendChild(s);function p(){if(innerWidth<992)return;var v=document.querySelector(".hero-video-container .background-video>video");if(v)try{v.pause();v.removeAttribute("autoplay")}catch(e){}}"loading"==document.readyState?document.addEventListener("DOMContentLoaded",p):p();addEventListener("load",p)}();
 
 /* What we are scroll story: source js/whatweare.js */
-/* whatweare 1.1.1: homepage "What we are" as a scroll story (desktop + phone).
+/* whatweare 1.1.2: homepage "What we are" as a scroll story (desktop + phone).
    Reuses the section's own videos/photo. Each row: the line turns pink, its video fades in, its sentence rises in. */
 (function(){
   if (location.pathname !== '/') return;
@@ -73,10 +73,12 @@
     var host = old.closest('body>.container') || old.parentNode;
     if (host.firstElementChild === old || host === old.parentNode) host.parentNode.insertBefore(sec, host); else old.parentNode.insertBefore(sec, old);
     old.style.display = 'none';
+    /* the old block's container now holds nothing visible: hide it so it adds no gap */
+    if (host !== old.parentNode || host.children.length === 1) host.style.setProperty('display', 'none', 'important');
     /* the home spacing script measures the gap above the About section; it can't measure this tall pinned section,
        so take that one entry out and set the gap here */
     var L = window.__sgL;
-    if (L && L.splice) for (var q = L.length - 1; q >= 0; q--) if (L[q][1] === 'body>.section-10') L.splice(q, 1);
+    if (L && L.splice) for (var q = L.length - 1; q >= 0; q--) if (/^body>\.(section-10|container)$/.test(L[q][1]) || /^body>\.container /.test(L[q][0])) L.splice(q, 1);
     var nx = document.querySelector('body>.section-10');
     if (nx) nx.style.setProperty('margin-top', '0px', 'important');
 
