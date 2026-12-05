@@ -10,7 +10,7 @@
   if (location.pathname !== '/') return;
   var ITEMS = [
     { k: 'handcrafted', t: 'Handcrafted', p: 'We make Supergay in small batches, by hand, at our distillery in New York.' },
-    { k: 'organic', t: 'Organic', p: 'Our vodka starts with 100% organic corn and gets filtered through coconut charcoal.' },
+    { k: 'organic', t: 'Organic', p: 'Our vodka starts with 100% organic corn and gets filtered through coconut charcoal for a super smooth finish.' },
     { k: 'queer-owned', t: 'Queer-Owned', p: 'Supergay is queer-owned and NGLCC certified. We started it in 2020 with the goal of making spirits our community would love.' },
     { k: 'brooklyn-made', t: 'Brooklyn-Made', p: 'Founded in Brooklyn and made from here. Now poured in bars and shops far and wide.' }
   ];
