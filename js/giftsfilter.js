@@ -1,4 +1,4 @@
-/* giftsfilter 1.6.0 — adds a GIFTS pill to the shop filter menu and filters /shop-all?filter=gifts */
+/* giftsfilter 1.6.1 — adds a GIFTS pill to the shop filter menu and filters /shop-all?filter=gifts */
 (function(){
   var GIFTS = ['link-block-11-sg-giftbox', 'link-block-11-sg-wrapped', 'link-block-duo', 'link-block-family-set'];
   var on = /[?&]filter=gifts/.test(location.search) || location.hash === '#gifts';
@@ -131,7 +131,23 @@
       var a = s.closest('a'); if (a) a.addEventListener('click', function(e){ if (Date.now() - swiped < 600) e.preventDefault(); }, true);
     })(sl[i]);
   }
-  function run(){ style(); addLabel(); filter(); clearHeader(); swipes(); }
+  /* Gift card listing card: the shop pages' head script pulls it up to line up with the card beside it.
+     When cards stack (phone), that pulls it up over the T-shirt card above. Clear that pull whenever cards stack. */
+  function gcFix(){
+    var cards = document.querySelectorAll('.sg-gc-shop-card');
+    for (var i = 0; i < cards.length; i++) (function(g){
+      if (g.__sgGc) return; g.__sgGc = 1;
+      function clean(){
+        var sib = g.previousElementSibling, grid = g.parentElement; if (!sib || !grid) return;
+        var stacked = window.innerWidth < 768 || sib.getBoundingClientRect().width > grid.getBoundingClientRect().width * 0.6;
+        if (stacked && g.style.marginTop) g.style.removeProperty('margin-top');
+      }
+      new MutationObserver(clean).observe(g, { attributes: true, attributeFilter: ['style'] });
+      window.addEventListener('resize', function(){ setTimeout(clean, 150); });
+      clean();
+    })(cards[i]);
+  }
+  function run(){ style(); addLabel(); filter(); clearHeader(); swipes(); gcFix(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
   window.addEventListener('load', run);
   setTimeout(run, 1600);
