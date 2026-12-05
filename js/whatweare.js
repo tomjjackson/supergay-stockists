@@ -1,4 +1,4 @@
-/* whatweare 1.0.1: homepage "What we are" as a scroll story (desktop + phone).
+/* whatweare 1.1.0: homepage "What we are" as a scroll story (desktop + phone).
    Reuses the section's own videos/photo. Each row: the line turns pink, its video fades in, its sentence rises in. */
 (function(){
   if (location.pathname !== '/') return;
@@ -29,7 +29,7 @@
   '.sgw-p.on{opacity:1;transform:none}' +
   '.sgw-btn{display:inline-block;margin-top:28px;padding:12px 32px;border:2px solid #353330;border-radius:999px;background:#FCF9EF;color:#353330;font:700 16px/1 Generalsans,Arial,sans-serif;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s}' +
   '.sgw-btn:hover{background:#353330;color:#FCF9EF}' +
-  '.sgw-dots{display:none}' +
+  '.sgw-dots{display:none}html body.sgw-in .footer-inner .div-block-58{visibility:hidden!important}' +
   '@media (max-width:767px){' +
     '.sgw-pin{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:18px;padding:84px 20px 24px}' +
     '.sgw-h{font-size:clamp(34px,10vw,48px)}' +
@@ -56,7 +56,7 @@
     sec.style.height = (ITEMS.length * 100) + 'vh';
     var html = '<div class="sgw-pin"><div class="sgw-media"><div class="sgw-stack">';
     for (var j = 0; j < ITEMS.length; j++) html += '<div class="sgw-m" data-i="' + j + '"></div>';
-    html += '<h2 class="sgw-h">What we are</h2></div></div><div class="sgw-side"><ol class="sgw-list">';
+    html += '</div></div><div class="sgw-side"><ol class="sgw-list">';
     for (j = 0; j < ITEMS.length; j++) html += '<li data-i="' + j + '"><span class="sgw-n">' + (j + 1) + '</span>' + ITEMS[j].t + '</li>';
     html += '</ol><div class="sgw-foot"><div class="sgw-ps">';
     for (j = 0; j < ITEMS.length; j++) html += '<p class="sgw-p" data-i="' + j + '">' + ITEMS[j].p + '</p>';
@@ -81,8 +81,11 @@
     function update(){
       var r = sec.getBoundingClientRect(), vh = window.innerHeight;
       var span = Math.max(1, r.height - vh), p = Math.min(1, Math.max(0, -r.top / span));
+      document.body.classList.toggle('sgw-in', r.top < vh && r.bottom > 0);
       set(Math.min(ITEMS.length - 1, Math.floor(p * ITEMS.length)));
     }
+    /* hover a line to switch to it (mouse) */
+    for (j = 0; j < lis.length; j++) lis[j].addEventListener('mouseenter', function(){ set(+this.getAttribute('data-i')); });
     /* tap a line to jump to it */
     for (j = 0; j < lis.length; j++) lis[j].addEventListener('click', function(){
       var n = +this.getAttribute('data-i'), r = sec.getBoundingClientRect(), span = r.height - window.innerHeight;
