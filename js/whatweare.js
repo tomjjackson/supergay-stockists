@@ -1,4 +1,4 @@
-/* whatweare 1.0.0: homepage "What we are" as a scroll story (desktop + phone).
+/* whatweare 1.0.1: homepage "What we are" as a scroll story (desktop + phone).
    Reuses the section's own videos/photo. Each row: the line turns pink, its video fades in, its sentence rises in. */
 (function(){
   if (location.pathname !== '/') return;
@@ -9,7 +9,7 @@
     { k: 'brooklyn-made', t: 'Brooklyn-Made', p: 'Founded in Brooklyn and still run from here. Now poured in bars and shops across 20 states and Australia.' }
   ];
   var css =
-  '.sgw{position:relative;background:#FCF9EF;color:#353330;border-top:1px dashed #353330}' +
+  '.sgw{position:relative;z-index:2;isolation:isolate;background:#FCF9EF;color:#353330;border-top:1px dashed #353330;border-bottom:1px dashed #353330}' +
   '.sgw-pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:96px 56px 56px;box-sizing:border-box;align-items:stretch}' +
   '.sgw-media{position:relative;border:1px dashed #353330;border-radius:24px;padding:6px;box-sizing:border-box;min-height:0}' +
   '.sgw-stack{position:relative;width:100%;height:100%;border-radius:18px;overflow:hidden;background:#353330}' +
