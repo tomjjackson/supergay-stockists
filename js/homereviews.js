@@ -4,7 +4,7 @@
 !function(){if("/"!=location.pathname||new Date>=new Date("2027-01-02T05:00:00Z"))return;var I="https://cdn.jsdelivr.net/gh/tomjjackson/supergay-stockists@9644184c8d19/img/hero/holiday-duo-landscape-v2.jpg",s=document.createElement("style");s.id="sg-holiday-hero";s.textContent="@media (min-width:992px){.hero-video-container .background-video{background:#c9dcf0 url("+I+") 68% 50%/cover no-repeat!important}.hero-video-container .background-video>video{visibility:hidden!important}html body .hero-section{position:relative}html body .hero-section .div-block-572{right:46%!important;bottom:30%!important;width:auto!important}html body .hero-section .div-block-572 .hero-logo{max-width:400px!important;width:400px}html body .hero-section .div-block-572 .sg-hero-alt{width:300px!important;max-width:300px!important}html body .hero-section .sg-mh{display:flex;position:absolute;left:0;right:46%;top:58%;z-index:6;flex-direction:column;align-items:center;gap:24px;pointer-events:none}html body .hero-section .sg-mh h2{margin:0;text-align:center;font:500 clamp(44px,4.6vw,72px)/1.05 Testfeijoa,Georgia,serif;letter-spacing:-.5px;color:#fcf9ef;text-shadow:0 2px 18px rgba(0,0,0,.35)}html body .hero-section .sg-mh a{pointer-events:auto;display:block;padding:14px 40px;border:2px solid #353330;border-radius:999px;background:#fcf9ef;color:#cb4a66;font:500 20px/1 Generalsans,Arial,sans-serif;text-transform:uppercase;text-decoration:none}}";(document.head||document.documentElement).appendChild(s);function p(){if(innerWidth<992)return;var v=document.querySelector(".hero-video-container .background-video>video");if(v)try{v.pause();v.removeAttribute("autoplay")}catch(e){}}"loading"==document.readyState?document.addEventListener("DOMContentLoaded",p):p();addEventListener("load",p)}();
 
 /* What we are scroll story: source js/whatweare.js */
-/* whatweare 1.3.0: homepage "What we are" as a scroll story (desktop + phone).
+/* whatweare 1.3.1: homepage "What we are" as a scroll story (desktop + phone).
    Reuses the section's own videos/photo. Each row: the line turns pink, its video fades in, its sentence rises in. */
 (function(){
   if (location.pathname !== '/') return;
@@ -37,7 +37,7 @@
   '.sgw-btn:hover{background:#353330;color:#FCF9EF}' +
   '.sgw-dots{display:none}html body.sgw-in .footer-inner .div-block-58{visibility:hidden!important}' +
   '@media (max-width:767px){' +
-    '.sgw-pin{height:auto;grid-template-columns:1fr;grid-template-rows:auto auto;gap:18px;padding:48px 20px 32px}.sgw-media{aspect-ratio:4/5}.sgw-list li{padding:4px 0}.sgw-n{width:30px;height:30px;font-size:15px}' +
+    '.sgw-pin{height:auto;grid-template-columns:1fr;grid-template-rows:auto auto;gap:18px;padding:48px 20px 32px}.sgw-media{aspect-ratio:auto;height:auto}.sgw-stack{height:auto;aspect-ratio:4/5;min-height:300px}@supports not (aspect-ratio:1){.sgw-stack{height:110vw}}.sgw-list li{padding:4px 0}.sgw-n{width:30px;height:30px;font-size:15px}' +
     '.sgw-h{font-size:clamp(34px,10vw,48px)}' +
     '.sgw-list li{font-size:clamp(14px,3.8vw,16px);gap:8px}' +
     '.sgw-ps{min-height:4.2em;font-size:17px;margin-top:14px}' +
@@ -69,12 +69,17 @@
     sec.innerHTML = html;
     var slots = sec.querySelectorAll('.sgw-m');
     for (j = 0; j < ITEMS.length; j++) { var el = media[ITEMS[j].k] || media['#' + j]; if (el) slots[j].appendChild(el); }
+    [].forEach.call(sec.querySelectorAll('.sgw-m video'), function(v){
+      var w = v.parentElement, po = w && w.getAttribute('data-poster-url');
+      if (po && !v.getAttribute('poster')) v.setAttribute('poster', po);
+      v.muted = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.setAttribute('preload', 'auto');
+    });
     /* Brooklyn-Made: the still in Brooklyn (the homepage slides script used to swap this in on the old block) */
     var BK = 'https://cdn.jsdelivr.net/gh/tomjjackson/supergay-stockists@c19c8f7d72b1/img/home/brooklyn-made';
     var bw = slots[3] && slots[3].querySelector('[data-video-urls]'), bv = bw && bw.querySelector('video');
     if (bv && !/brooklyn-made\.mp4/.test(bv.currentSrc || (bv.querySelector('source') || {}).src || '')) {
       bw.setAttribute('data-video-urls', BK + '.mp4'); bw.setAttribute('data-poster-url', BK + '-poster.jpg');
-      bv.style.backgroundImage = 'url(' + BK + '-poster.jpg)';
+      bv.style.backgroundImage = 'url(' + BK + '-poster.jpg)'; bv.setAttribute('poster', BK + '-poster.jpg');
       bv.innerHTML = '<source src="' + BK + '.mp4" type="video/mp4">'; bv.load();
     }
     var host = old.closest('body>.container') || old.parentNode;
