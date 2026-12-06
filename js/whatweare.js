@@ -1,4 +1,4 @@
-/* whatweare 1.6.0: homepage "What we are" as a scroll story (desktop + phone).
+/* whatweare 1.6.1: homepage "What we are" as a scroll story (desktop + phone).
    Reuses the section's own videos/photo. Full-bleed media. Each line: the background swaps cream/red, its video fades in, its sentence rises in. */
 (function(){
   if (location.pathname !== '/') return;
@@ -35,7 +35,7 @@
     '.sgw-pin{height:auto;grid-template-columns:1fr;gap:0;padding:0}.sgw-media{height:auto}' +
     '.sgw-stack{position:relative;inset:auto;width:100%;aspect-ratio:4/5;min-height:300px}@supports not (aspect-ratio:1){.sgw-stack{height:125vw}}' +
     '.sgw-h{font-size:36px;top:47%}.sgw-side{padding:32px 20px 40px}.sgw-list{gap:6px}.sgw-list li{font-size:17px;gap:12px}' +
-    '.sgw-ps{min-height:4.2em;font-size:17px;margin-top:20px}' +
+    '.sgw-ps{min-height:4.2em;font-size:17px;margin-top:44px}' +
   '}' +
   '@media (prefers-reduced-motion:reduce){.sgw-h,.sgw,.sgw-m,.sgw-p,.sgw-list li{transition:none}}';
 
