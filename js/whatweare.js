@@ -1,5 +1,5 @@
-/* whatweare 1.4.4: homepage "What we are" as a scroll story (desktop + phone).
-   Reuses the section's own videos/photo. Each row: the line turns pink, its video fades in, its sentence rises in. */
+/* whatweare 1.5.0: homepage "What we are" as a scroll story (desktop + phone).
+   Reuses the section's own videos/photo. Full-bleed media. Each line: the background swaps cream/red, its video fades in, its sentence rises in. */
 (function(){
   if (location.pathname !== '/') return;
   var ITEMS = [
@@ -9,35 +9,33 @@
     { k: 'brooklyn-made', t: 'Brooklyn-Made', p: 'Founded in Brooklyn and made from here. Now poured in bars and shops far and wide.' }
   ];
   var css =
-  '.sgw{position:relative;z-index:2;isolation:isolate;background:#FCF9EF;color:#353330;border-top:1px dashed #353330}' +
-  '.sgw-pin{position:relative;height:min(88vh,820px);display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:96px 56px 56px;box-sizing:border-box;align-items:stretch}' +
-  '.sgw-media{position:relative;border:1px dashed #353330;border-radius:24px;padding:6px;box-sizing:border-box;min-height:0}' +
-  '.sgw-stack{position:relative;width:100%;height:100%;border-radius:18px;overflow:hidden;background:#353330}' +
+  '.sgw{position:relative;z-index:2;isolation:isolate;background:#FCF9EF;color:#353330;border-top:1px dashed #353330;transition:background-color .5s ease,color .5s ease}' +
+  '.sgw.is-red{background:#CB4A66;color:#FCF9EF}' +
+  '.sgw-pin{position:relative;height:min(92vh,860px);display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0;box-sizing:border-box;align-items:stretch}' +
+  '.sgw-media{position:relative;min-height:0;overflow:hidden}' +
+  '.sgw-stack{position:absolute;inset:0;overflow:hidden;background:#353330}' +
   '.sgw-m{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity .6s ease}.sgw-m video{z-index:0!important}' +
   '.sgw-m.on{opacity:1}' +
   '.sgw-m>.w-background-video,.sgw-m>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;border-radius:0!important}' +
   '.sgw-m video,.sgw-m>img{width:100%!important;height:100%!important;object-fit:cover!important}' +
-  '.sgw-h{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);margin:0;text-align:center;font:700 clamp(40px,5.2vw,84px)/1 Generalsans,Arial,sans-serif;letter-spacing:-.02em;text-transform:uppercase;color:#FCF9EF;text-shadow:0 2px 24px rgba(0,0,0,.35);pointer-events:none;z-index:2}' +
-  '.sgw-side{display:flex;flex-direction:column;justify-content:space-between;min-height:0}' +
+  '.sgw-side{display:flex;flex-direction:column;justify-content:space-between;min-height:0;padding:clamp(40px,5vw,72px) clamp(32px,4.5vw,72px)}' +
   '.sgw-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}' +
   '.sgw-list li{display:flex;align-items:center;gap:16px;font:500 clamp(20px,1.9vw,30px)/1.2 Testfeijoa,Georgia,serif;text-transform:uppercase;letter-spacing:-.24px;color:rgba(53,51,48,.28);transition:color .4s ease;cursor:pointer}' +
   '.sgw-list li.on{color:#CB4A66}' +
+  '.sgw.is-red .sgw-list li{color:rgba(252,249,239,.5)}.sgw.is-red .sgw-list li.on{color:#FCF9EF}' +
   '.sgw-n{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1.5px solid currentColor;border-radius:50%;font:600 15px/1 Generalsans,Arial,sans-serif}' +
   '.sgw-foot{position:relative}' +
   '.sgw-ps{position:relative;min-height:5.6em;font:400 clamp(20px,1.9vw,30px)/1.3 Testfeijoa,Georgia,serif}' +
   '.sgw-p{position:absolute;left:0;right:0;bottom:0;margin:0;opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .5s ease}' +
   '.sgw-p.on{opacity:1;transform:none}' +
-  '.sgw-btn{display:inline-block;margin-top:28px;padding:12px 32px;border:2px solid #353330;border-radius:999px;background:#FCF9EF;color:#353330;font:700 16px/1 Generalsans,Arial,sans-serif;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s}' +
-  '.sgw-btn:hover{background:#353330;color:#FCF9EF}' +
-  '.sgw-dots{display:none}html body.sgw-in .footer-inner .div-block-58{visibility:hidden!important}' +
+  'html body.sgw-in .footer-inner .div-block-58{visibility:hidden!important}' +
   '@media (max-width:767px){' +
-    '.sgw-pin{height:auto;grid-template-columns:1fr;grid-template-rows:auto auto;gap:18px;padding:48px 20px 32px}.sgw-media{aspect-ratio:auto;height:auto}.sgw-stack{height:auto;aspect-ratio:4/5;min-height:300px}@supports not (aspect-ratio:1){.sgw-stack{height:110vw}}.sgw-list{gap:12px}.sgw-list li{padding:0}.sgw-n{width:30px;height:30px;font-size:15px}' +
-    '.sgw-h{font-size:clamp(34px,10vw,48px)}' +
-    '.sgw-list li{font-size:17px;gap:12px}' +
-    '.sgw-ps{min-height:4.2em;font-size:17px;margin-top:14px}' +
-    '.sgw-btn{margin-top:16px;padding:10px 26px;font-size:14px}' +
+    '.sgw-pin{height:auto;grid-template-columns:1fr;gap:0;padding:0}.sgw-media{height:auto}' +
+    '.sgw-stack{position:relative;inset:auto;width:100%;aspect-ratio:4/5;min-height:300px}@supports not (aspect-ratio:1){.sgw-stack{height:125vw}}' +
+    '.sgw-side{padding:32px 20px 40px}.sgw-list{gap:12px}.sgw-list li{font-size:17px;gap:12px}' +
+    '.sgw-ps{min-height:4.2em;font-size:17px;margin-top:20px}' +
   '}' +
-  '@media (prefers-reduced-motion:reduce){.sgw-m,.sgw-p,.sgw-list li{transition:none}}';
+  '@media (prefers-reduced-motion:reduce){.sgw,.sgw-m,.sgw-p,.sgw-list li{transition:none}}';
 
   function build(){
     var old = document.querySelector('body>.container .content-wrapper.buttons');
@@ -91,7 +89,7 @@
     var lis = sec.querySelectorAll('.sgw-list li'), ps = sec.querySelectorAll('.sgw-p'), cur = -1;
     function vid(j){ return slots[j].querySelector('video'); }
     function set(n){
-      if (n === cur) return; cur = n;
+      if (n === cur) return; cur = n; sec.classList.toggle('is-red', n % 2 === 1);
       for (var k = 0; k < ITEMS.length; k++) {
         var on = k === n;
         slots[k].classList.toggle('on', on); lis[k].classList.toggle('on', on); ps[k].classList.toggle('on', on);
