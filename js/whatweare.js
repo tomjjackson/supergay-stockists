@@ -1,4 +1,4 @@
-/* whatweare 1.6.6: homepage "What we are" as a scroll story (desktop + phone).
+/* whatweare 1.6.7: homepage "What we are" as a scroll story (desktop + phone).
    Reuses the section's own videos/photo. Full-bleed media. Each line: the background swaps cream/red, its video fades in, its sentence rises in. */
 (function(){
   if (location.pathname !== '/') return;
@@ -28,7 +28,7 @@
   /* this serif has old-style numbers (3 and 4 drop below the line): lift each one to the optical centre of its circle */
   '.sgw-list li[data-i="0"] .sgw-n,.sgw-list li[data-i="1"] .sgw-n{padding-bottom:3px}.sgw-list li[data-i="2"] .sgw-n,.sgw-list li[data-i="3"] .sgw-n{padding-bottom:7px}' +
   '.sgw-foot{position:relative}' +
-  '.sgw-ps{position:relative;min-height:5.6em;font:400 clamp(20px,1.9vw,30px)/1.3 Testfeijoa,Georgia,serif}' +
+  '.sgw-ps{position:relative;min-height:5.6em;font:400 24px/1.4 Testfeijoa,Georgia,serif;letter-spacing:-.24px}' +
   '.sgw-p{position:absolute;left:0;right:0;bottom:0;margin:0;opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .5s ease}' +
   '.sgw-p.on{opacity:1;transform:none}' +
   '.sgw-ps{color:#CB4A66;transition:color .4s ease}.sgw.is-red .sgw-ps{color:#FCF9EF}' +
@@ -39,7 +39,7 @@
     '.sgw-pin{height:auto;grid-template-columns:1fr;gap:0;padding:0}.sgw-media{height:auto}' +
     '.sgw-stack{position:relative;inset:auto;width:100%;aspect-ratio:4/5;min-height:300px}@supports not (aspect-ratio:1){.sgw-stack{height:125vw}}' +
     '.sgw-h{font-size:36px;top:47%}.sgw-side{padding:32px 20px 40px}.sgw-list{gap:6px}.sgw-list li{font-size:17px;gap:12px}' +
-    '.sgw-ps{min-height:4.2em;font-size:17px;margin-top:84px}' +
+    '.sgw-ps{min-height:4.2em;font-size:20.8px;margin-top:84px}' +
   '}' +
   '@media (prefers-reduced-motion:reduce){.sgw-h,.sgw,.sgw-m,.sgw-p,.sgw-list li{transition:none}}';
 
