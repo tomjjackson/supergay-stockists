@@ -1,4 +1,4 @@
-/* whatweare 1.5.2: homepage "What we are" as a scroll story (desktop + phone).
+/* whatweare 1.5.3: homepage "What we are" as a scroll story (desktop + phone).
    Reuses the section's own videos/photo. Full-bleed media. Each line: the background swaps cream/red, its video fades in, its sentence rises in. */
 (function(){
   if (location.pathname !== '/') return;
@@ -75,6 +75,8 @@
       bv.style.backgroundImage = 'url(' + BK + '-poster.jpg)'; bv.setAttribute('poster', BK + '-poster.jpg');
       bv.innerHTML = '<source src="' + BK + '.mp4" type="video/mp4">'; bv.load();
     }
+    /* Handcrafted: the vodka-in-the-sky photo instead of the distillery video */
+    if (slots[0]) { slots[0].innerHTML = '<img src="https://cdn.jsdelivr.net/gh/tomjjackson/supergay-stockists@f9f7673ec678/img/home/who-we-are.jpg" alt="A hand holding up a bottle of Supergay vodka against a blue sky and palm trees" style="object-position:45% 50%">'; }
     var host = old.closest('body>.container') || old.parentNode;
     if (host.firstElementChild === old || host === old.parentNode) host.parentNode.insertBefore(sec, host); else old.parentNode.insertBefore(sec, old);
     old.style.display = 'none';
