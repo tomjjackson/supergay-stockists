@@ -1,4 +1,4 @@
-/* whatweare 1.7.0: homepage "What we are" as a scroll story (desktop + phone).
+/* whatweare 1.7.1: homepage "What we are" as a scroll story (desktop + phone).
    Reuses the section's own videos/photo. Full-bleed media. Each line: the background swaps cream/red, its video fades in, its sentence rises in. */
 (function(){
   if (location.pathname !== '/') return;
@@ -121,7 +121,7 @@
       /* follows the cursor here and in the questions section below; charcoal outside this section */
       var zones = [sec, document.querySelector('body>.section-10')].filter(Boolean);
       zones.forEach(function(z){
-        z.addEventListener('mousemove', function(e){ fol.style.transform = 'translate(' + (e.clientX + 14) + 'px,' + (e.clientY + 14) + 'px)'; fol.style.color = z === sec ? '' : '#353330'; fol.classList.add('on'); });
+        z.addEventListener('mousemove', function(e){ fol.style.transform = 'translate(' + (e.clientX + 14) + 'px,' + (e.clientY + 14) + 'px)'; fol.style.color = z === sec ? getComputedStyle(sec).color : '#353330'; fol.classList.add('on'); });
         z.addEventListener('mouseleave', function(){ fol.classList.remove('on'); });
       });
       window.addEventListener('scroll', function(){ if (!zones.some(function(z){ return z.matches(':hover'); })) fol.classList.remove('on'); }, { passive: true });
