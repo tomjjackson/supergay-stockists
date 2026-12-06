@@ -1,4 +1,4 @@
-/* whatweare 1.6.2: homepage "What we are" as a scroll story (desktop + phone).
+/* whatweare 1.6.3: homepage "What we are" as a scroll story (desktop + phone).
    Reuses the section's own videos/photo. Full-bleed media. Each line: the background swaps cream/red, its video fades in, its sentence rises in. */
 (function(){
   if (location.pathname !== '/') return;
@@ -24,7 +24,7 @@
   '.sgw-list li{display:flex;align-items:center;gap:16px;font:500 clamp(20px,1.9vw,30px)/1.2 Testfeijoa,Georgia,serif;text-transform:uppercase;letter-spacing:-.24px;color:rgba(53,51,48,.28);transition:color .4s ease;cursor:pointer}' +
   '.sgw-list li.on{color:#CB4A66}' +
   '.sgw.is-red .sgw-list li{color:rgba(252,249,239,.5)}.sgw.is-red .sgw-list li.on{color:#FCF9EF}' +
-  '.sgw-n{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1.5px solid currentColor;border-radius:50%;font:600 15px/1 Generalsans,Arial,sans-serif}' +
+  '.sgw-n{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1.5px solid currentColor;border-radius:50%;font:500 17px/1 Testfeijoa,Georgia,serif;font-variant-numeric:lining-nums}' +
   '.sgw-foot{position:relative}' +
   '.sgw-ps{position:relative;min-height:5.6em;font:400 clamp(20px,1.9vw,30px)/1.3 Testfeijoa,Georgia,serif}' +
   '.sgw-p{position:absolute;left:0;right:0;bottom:0;margin:0;opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .5s ease}' +
