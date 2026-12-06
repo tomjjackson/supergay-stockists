@@ -6,7 +6,7 @@
 /* Homepage consistency: 3 button styles (primary 52px, secondary 40px, Learn More), one caps heading size, one serif heading size, no Georgia. Distillery heading + text cut, slideshow kept */
 !function(){if("/"!=location.pathname)return;var s=document.createElement("style");s.id="sg-consist";s.textContent="html body .sg-slides-btn,html body .sgh-a,html body .sge-f button{height:52px!important;min-height:0!important;padding:0 28px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;font:600 16px/1 Generalsans,Arial,sans-serif!important;letter-spacing:.02em!important;text-transform:uppercase!important;border:2px solid #353330!important;border-radius:999px!important;background:#fcf9ef!important;color:#353330!important;transition:background .2s,color .2s}html body .sg-slides-btn:hover,html body .sgh-a:hover,html body .hero-section .sg-mh a:hover{background:#cb4a66!important;border-color:#cb4a66!important;color:#fcf9ef!important}html body .hero-section .sg-mh a{transition:background .2s,color .2s,border-color .2s}html body .sge-f button{background:#353330!important;color:#fcf9ef!important}html body .sge-f button:hover{background:#cb4a66!important;border-color:#cb4a66!important}html body .ap-btn-mp .accelpay-btn,html body .sgg-a{height:40px!important;min-height:0!important;padding:0 20px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;font:500 14px/1 Generalsans,Arial,sans-serif!important;letter-spacing:1px!important;text-transform:uppercase!important;border:1px solid #353330!important;border-radius:999px!important;background:#fcf9ef!important;color:#cb4a66!important;transition:background .2s,color .2s,border-color .2s}html body .sgg-c:hover .sgg-a,html body .ap-btn-mp .accelpay-btn:hover{background:#cb4a66!important;border-color:#cb4a66!important;color:#fcf9ef!important}html body .sgg-h,html body .text-block-8,html body .our-greatest-sips,html body .text-block-8-story-time{font-size:40px!important;line-height:1.1!important}html body .sgh-h,html body .sge-h,html body .sg-slides-title{font-size:52px!important;line-height:1.05!important;text-transform:none!important;text-wrap:balance}html body .sgh-p,html body .sge-p,html body .the-distillery_story{font-family:Testfeijoa,Georgia,serif!important}@media (max-width:767px){html body .sgg-h,html body .text-block-8,html body .our-greatest-sips,html body .text-block-8-story-time{font-size:28px!important}html body .sgh-h,html body .sge-h,html body .sg-slides-title{font-size:36px!important}}";(document.head||document.documentElement).appendChild(s);function d(){var t=document.querySelector(".the-distillery_story");if(!t)return;var a=t.parentElement,w=a.parentElement;a.style.setProperty("display","none","important");var L=window.__sgL;if(L&&L.splice)for(var q=L.length-1;q>=0;q--)if(/^body>div:not\(\[class\]\) \.text-block-8$/.test(L[q][0]))L.splice(q,1);w.style.setProperty("margin-top","48px","important")}"loading"==document.readyState?document.addEventListener("DOMContentLoaded",d):d();addEventListener("load",d)}();
 /* What we are scroll story: source js/whatweare.js */
-/* whatweare 1.6.4: homepage "What we are" as a scroll story (desktop + phone).
+/* whatweare 1.6.5: homepage "What we are" as a scroll story (desktop + phone).
    Reuses the section's own videos/photo. Full-bleed media. Each line: the background swaps cream/red, its video fades in, its sentence rises in. */
 (function(){
   if (location.pathname !== '/') return;
@@ -41,6 +41,8 @@
   '.sgw-p.on{opacity:1;transform:none}' +
   '.sgw-ps{color:#CB4A66;transition:color .4s ease}.sgw.is-red .sgw-ps{color:#FCF9EF}' +
   'html body.sgw-in .footer-inner .div-block-58{visibility:hidden!important}' +
+  /* Two Fruits illustration that follows the cursor inside this section (mouse only); takes the section's text colour */
+  '.sgw-cur{position:fixed;left:0;top:0;z-index:5;width:76px;height:80px;pointer-events:none;background-color:currentColor;-webkit-mask:url("https://cdn.jsdelivr.net/gh/tomjjackson/supergay-stockists@cd2b91ca5d2a/img/home/cursor-fruit.png") center/contain no-repeat;mask:url("https://cdn.jsdelivr.net/gh/tomjjackson/supergay-stockists@cd2b91ca5d2a/img/home/cursor-fruit.png") center/contain no-repeat;opacity:0;transition:opacity .25s ease;will-change:transform}.sgw-cur.on{opacity:1}' +
   '@media (max-width:767px){' +
     '.sgw-pin{height:auto;grid-template-columns:1fr;gap:0;padding:0}.sgw-media{height:auto}' +
     '.sgw-stack{position:relative;inset:auto;width:100%;aspect-ratio:4/5;min-height:300px}@supports not (aspect-ratio:1){.sgw-stack{height:125vw}}' +
@@ -120,6 +122,13 @@
       lis[j].addEventListener('mouseenter', function(){ if (window.matchMedia('(hover: hover)').matches) set(+this.getAttribute('data-i')); });
       lis[j].setAttribute('role', 'button'); lis[j].setAttribute('tabindex', '0');
       lis[j].addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); set(+this.getAttribute('data-i')); } });
+    }
+    /* cursor follower: desktop mouse only */
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      var cur = document.createElement('div'); cur.className = 'sgw-cur'; cur.setAttribute('aria-hidden', 'true'); sec.appendChild(cur);
+      sec.addEventListener('mousemove', function(e){ cur.style.transform = 'translate(' + (e.clientX + 14) + 'px,' + (e.clientY + 14) + 'px)'; cur.classList.add('on'); });
+      sec.addEventListener('mouseleave', function(){ cur.classList.remove('on'); });
+      window.addEventListener('scroll', function(){ if (!sec.matches(':hover')) cur.classList.remove('on'); }, { passive: true });
     }
     var raf = 0;
     window.addEventListener('scroll', function(){ if (!raf) raf = requestAnimationFrame(function(){ raf = 0; update(); }); }, { passive: true });
