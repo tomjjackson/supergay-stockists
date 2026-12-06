@@ -1,4 +1,4 @@
-/* whatweare 1.5.7: homepage "What we are" as a scroll story (desktop + phone).
+/* whatweare 1.5.8: homepage "What we are" as a scroll story (desktop + phone).
    Reuses the section's own videos/photo. Full-bleed media. Each line: the background swaps cream/red, its video fades in, its sentence rises in. */
 (function(){
   if (location.pathname !== '/') return;
@@ -18,7 +18,7 @@
   '.sgw-m.on{opacity:1}' +
   '.sgw-m>.w-background-video,.sgw-m>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;border-radius:0!important}' +
   '.sgw-m video,.sgw-m>img{width:100%!important;height:100%!important;object-fit:cover!important}' +
-  '.sgw-h{position:absolute;left:0;right:0;top:47%;z-index:2;margin:0;padding:0 24px;transform:translateY(-50%);text-align:center;font:500 52px/1.05 Testfeijoa,Georgia,serif;letter-spacing:-.01em;text-transform:none;color:#FCF9EF;text-shadow:0 2px 28px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.35);pointer-events:none;opacity:0;transition:opacity .5s ease}.sgw-h.on{opacity:1}' +
+  '.sgw-h{position:absolute;left:0;right:0;top:47%;z-index:2;margin:0;padding:0 24px;transform:translateY(-50%);text-align:center;font:500 52px/1.05 Testfeijoa,Georgia,serif;letter-spacing:-.01em;text-transform:none;color:#353330;text-shadow:none;pointer-events:none;opacity:0;transition:opacity .5s ease}.sgw-h.on{opacity:1}' +
   '.sgw-side{display:flex;flex-direction:column;justify-content:space-between;min-height:0;padding:clamp(40px,5vw,72px) clamp(32px,4.5vw,72px)}' +
   '.sgw-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}' +
   '.sgw-list li{display:flex;align-items:center;gap:16px;font:500 clamp(20px,1.9vw,30px)/1.2 Testfeijoa,Georgia,serif;text-transform:uppercase;letter-spacing:-.24px;color:rgba(53,51,48,.28);transition:color .4s ease;cursor:pointer}' +
@@ -76,8 +76,8 @@
       bv.style.backgroundImage = 'url(' + BK + '-poster.jpg)'; bv.setAttribute('poster', BK + '-poster.jpg');
       bv.innerHTML = '<source src="' + BK + '.mp4" type="video/mp4">'; bv.load();
     }
-    /* Handcrafted: the black and white still photo instead of the distillery video */
-    if (slots[0]) { slots[0].innerHTML = '<img src="https://cdn.jsdelivr.net/gh/tomjjackson/supergay-stockists@f7c5d199d6b4/img/home/who-we-are-still.jpg" alt="Black and white photo of the still at the distillery, with a distiller on a ladder" style="object-position:35% 50%">'; }
+    /* Handcrafted: the Supergay T-shirt photo instead of the distillery video */
+    if (slots[0]) { slots[0].innerHTML = '<img src="https://cdn.jsdelivr.net/gh/tomjjackson/supergay-stockists@8e785e9df0ba/img/home/who-we-are-tee.jpg" alt="Someone in a Supergay T-shirt with the face artwork on the back, holding a martini" style="object-position:50% 50%">'; }
     var host = old.closest('body>.container') || old.parentNode;
     if (host.firstElementChild === old || host === old.parentNode) host.parentNode.insertBefore(sec, host); else old.parentNode.insertBefore(sec, old);
     old.style.display = 'none';
