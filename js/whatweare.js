@@ -1,4 +1,4 @@
-/* whatweare 1.5.8: homepage "What we are" as a scroll story (desktop + phone).
+/* whatweare 1.5.9: homepage "What we are" as a scroll story (desktop + phone).
    Reuses the section's own videos/photo. Full-bleed media. Each line: the background swaps cream/red, its video fades in, its sentence rises in. */
 (function(){
   if (location.pathname !== '/') return;
@@ -55,7 +55,7 @@
     var sec = document.createElement('section'); sec.className = 'sgw'; sec.setAttribute('aria-label', 'What we are');
     var html = '<div class="sgw-pin"><div class="sgw-media"><div class="sgw-stack">';
     for (var j = 0; j < ITEMS.length; j++) html += '<div class="sgw-m" data-i="' + j + '"></div>';
-    html += '</div><div class="sgw-h" role="heading" aria-level="2">Who we are</div></div><div class="sgw-side"><ol class="sgw-list">';
+    html += '</div><div class="sgw-h" role="heading" aria-level="2">Who We Are</div></div><div class="sgw-side"><ol class="sgw-list">';
     for (j = 0; j < ITEMS.length; j++) html += '<li data-i="' + j + '"><span class="sgw-n">' + (j + 1) + '</span>' + ITEMS[j].t + '</li>';
     html += '</ol><div class="sgw-foot"><div class="sgw-ps">';
     for (j = 0; j < ITEMS.length; j++) html += '<p class="sgw-p" data-i="' + j + '">' + ITEMS[j].p + '</p>';
