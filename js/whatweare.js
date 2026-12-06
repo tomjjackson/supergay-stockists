@@ -1,4 +1,4 @@
-/* whatweare 1.6.9: homepage "What we are" as a scroll story (desktop + phone).
+/* whatweare 1.7.0: homepage "What we are" as a scroll story (desktop + phone).
    Reuses the section's own videos/photo. Full-bleed media. Each line: the background swaps cream/red, its video fades in, its sentence rises in. */
 (function(){
   if (location.pathname !== '/') return;
@@ -34,7 +34,7 @@
   '.sgw-ps{color:#CB4A66;transition:color .4s ease}.sgw.is-red .sgw-ps{color:#FCF9EF}' +
   'html body.sgw-in .footer-inner .div-block-58{visibility:hidden!important}' +
   /* Two Fruits illustration that follows the cursor inside this section (mouse only); takes the section's text colour */
-  '.sgw-cur{position:fixed;left:0;top:0;z-index:5;width:76px;height:80px;pointer-events:none;background-color:currentColor;-webkit-mask:url("https://cdn.jsdelivr.net/gh/tomjjackson/supergay-stockists@cd2b91ca5d2a/img/home/cursor-fruit.png") center/contain no-repeat;mask:url("https://cdn.jsdelivr.net/gh/tomjjackson/supergay-stockists@cd2b91ca5d2a/img/home/cursor-fruit.png") center/contain no-repeat;opacity:0;transition:opacity .25s ease;will-change:transform}.sgw-cur.on{opacity:1}' +
+  '.sgw-cur{position:fixed;left:0;top:0;z-index:999;width:76px;height:80px;pointer-events:none;background-color:currentColor;-webkit-mask:url("https://cdn.jsdelivr.net/gh/tomjjackson/supergay-stockists@cd2b91ca5d2a/img/home/cursor-fruit.png") center/contain no-repeat;mask:url("https://cdn.jsdelivr.net/gh/tomjjackson/supergay-stockists@cd2b91ca5d2a/img/home/cursor-fruit.png") center/contain no-repeat;opacity:0;transition:opacity .25s ease;will-change:transform}.sgw-cur.on{opacity:1}' +
   '@media (max-width:767px){' +
     '.sgw-pin{height:auto;grid-template-columns:1fr;gap:0;padding:0}.sgw-media{height:auto}' +
     '.sgw-stack{position:relative;inset:auto;width:100%;aspect-ratio:4/5;min-height:300px}@supports not (aspect-ratio:1){.sgw-stack{height:125vw}}' +
@@ -117,7 +117,7 @@
     }
     /* cursor follower: desktop mouse only */
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      var fol = document.createElement('div'); fol.className = 'sgw-cur'; fol.setAttribute('aria-hidden', 'true'); sec.appendChild(fol);
+      var fol = document.createElement('div'); fol.className = 'sgw-cur'; fol.setAttribute('aria-hidden', 'true'); document.body.appendChild(fol);
       /* follows the cursor here and in the questions section below; charcoal outside this section */
       var zones = [sec, document.querySelector('body>.section-10')].filter(Boolean);
       zones.forEach(function(z){
