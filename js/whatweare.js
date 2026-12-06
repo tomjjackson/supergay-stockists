@@ -1,4 +1,4 @@
-/* whatweare 1.6.7: homepage "What we are" as a scroll story (desktop + phone).
+/* whatweare 1.6.8: homepage "What we are" as a scroll story (desktop + phone).
    Reuses the section's own videos/photo. Full-bleed media. Each line: the background swaps cream/red, its video fades in, its sentence rises in. */
 (function(){
   if (location.pathname !== '/') return;
@@ -21,7 +21,7 @@
   '.sgw-h{position:absolute;left:0;right:0;top:47%;z-index:2;margin:0;padding:0 24px;transform:translateY(-50%);text-align:center;font:500 52px/1.05 Testfeijoa,Georgia,serif;letter-spacing:-.01em;text-transform:none;color:#CB4A66;text-shadow:none;pointer-events:none;opacity:0;transition:opacity .5s ease}.sgw-h.on{opacity:1}' +
   '.sgw-side{display:flex;flex-direction:column;justify-content:space-between;min-height:0;padding:clamp(40px,5vw,72px) clamp(32px,4.5vw,72px)}' +
   '.sgw-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}' +
-  '.sgw-list li{display:flex;align-items:center;gap:16px;font:500 clamp(20px,1.9vw,30px)/1.2 Testfeijoa,Georgia,serif;text-transform:uppercase;letter-spacing:-.24px;color:rgba(53,51,48,.28);transition:color .4s ease;cursor:pointer}' +
+  '.sgw-list li{display:flex;align-items:center;gap:16px;font:500 24px/1.2 Testfeijoa,Georgia,serif;text-transform:uppercase;letter-spacing:-.24px;color:rgba(53,51,48,.28);transition:color .4s ease;cursor:pointer}' +
   '.sgw-list li.on{color:#CB4A66}' +
   '.sgw.is-red .sgw-list li{color:rgba(252,249,239,.5)}.sgw.is-red .sgw-list li.on{color:#FCF9EF}' +
   '.sgw-n{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1.5px solid currentColor;border-radius:50%;box-sizing:border-box;font:500 17px/1 Testfeijoa,Georgia,serif;font-variant-numeric:lining-nums}' +
@@ -38,7 +38,7 @@
   '@media (max-width:767px){' +
     '.sgw-pin{height:auto;grid-template-columns:1fr;gap:0;padding:0}.sgw-media{height:auto}' +
     '.sgw-stack{position:relative;inset:auto;width:100%;aspect-ratio:4/5;min-height:300px}@supports not (aspect-ratio:1){.sgw-stack{height:125vw}}' +
-    '.sgw-h{font-size:36px;top:47%}.sgw-side{padding:32px 20px 40px}.sgw-list{gap:6px}.sgw-list li{font-size:17px;gap:12px}' +
+    '.sgw-h{font-size:36px;top:47%}.sgw-side{padding:32px 20px 40px}.sgw-list{gap:6px}.sgw-list li{font-size:20.8px;gap:12px}' +
     '.sgw-ps{min-height:4.2em;font-size:20.8px;margin-top:84px}' +
   '}' +
   '@media (prefers-reduced-motion:reduce){.sgw-h,.sgw,.sgw-m,.sgw-p,.sgw-list li{transition:none}}';
