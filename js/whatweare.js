@@ -1,4 +1,4 @@
-/* whatweare 1.5.1: homepage "What we are" as a scroll story (desktop + phone).
+/* whatweare 1.5.2: homepage "What we are" as a scroll story (desktop + phone).
    Reuses the section's own videos/photo. Full-bleed media. Each line: the background swaps cream/red, its video fades in, its sentence rises in. */
 (function(){
   if (location.pathname !== '/') return;
@@ -18,7 +18,7 @@
   '.sgw-m.on{opacity:1}' +
   '.sgw-m>.w-background-video,.sgw-m>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;border-radius:0!important}' +
   '.sgw-m video,.sgw-m>img{width:100%!important;height:100%!important;object-fit:cover!important}' +
-  '.sgw-h{position:absolute;left:0;right:0;top:50%;z-index:2;margin:0;padding:0 24px;transform:translateY(-50%);text-align:center;font:500 clamp(48px,5.6vw,88px)/.95 Testfeijoa,Georgia,serif;letter-spacing:-.01em;text-transform:uppercase;color:#FCF9EF;text-shadow:0 2px 24px rgba(0,0,0,.3);pointer-events:none;opacity:0;transition:opacity .5s ease}.sgw-h.on{opacity:1}' +
+  '.sgw-h{position:absolute;left:0;right:0;top:50%;z-index:2;margin:0;padding:0 24px;transform:translateY(-50%);text-align:center;font:500 52px/1.1 Testfeijoa,Georgia,serif;letter-spacing:-.01em;text-transform:none;color:#FCF9EF;text-shadow:0 2px 24px rgba(0,0,0,.3);pointer-events:none;opacity:0;transition:opacity .5s ease}.sgw-h.on{opacity:1}' +
   '.sgw-side{display:flex;flex-direction:column;justify-content:space-between;min-height:0;padding:clamp(40px,5vw,72px) clamp(32px,4.5vw,72px)}' +
   '.sgw-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}' +
   '.sgw-list li{display:flex;align-items:center;gap:16px;font:500 clamp(20px,1.9vw,30px)/1.2 Testfeijoa,Georgia,serif;text-transform:uppercase;letter-spacing:-.24px;color:rgba(53,51,48,.28);transition:color .4s ease;cursor:pointer}' +
@@ -33,7 +33,7 @@
   '@media (max-width:767px){' +
     '.sgw-pin{height:auto;grid-template-columns:1fr;gap:0;padding:0}.sgw-media{height:auto}' +
     '.sgw-stack{position:relative;inset:auto;width:100%;aspect-ratio:4/5;min-height:300px}@supports not (aspect-ratio:1){.sgw-stack{height:125vw}}' +
-    '.sgw-h{font-size:clamp(44px,13vw,64px)}.sgw-side{padding:32px 20px 40px}.sgw-list{gap:12px}.sgw-list li{font-size:17px;gap:12px}' +
+    '.sgw-h{font-size:28px}.sgw-side{padding:32px 20px 40px}.sgw-list{gap:12px}.sgw-list li{font-size:17px;gap:12px}' +
     '.sgw-ps{min-height:4.2em;font-size:17px;margin-top:20px}' +
   '}' +
   '@media (prefers-reduced-motion:reduce){.sgw-h,.sgw,.sgw-m,.sgw-p,.sgw-list li{transition:none}}';
@@ -54,7 +54,7 @@
     var sec = document.createElement('section'); sec.className = 'sgw'; sec.setAttribute('aria-label', 'What we are');
     var html = '<div class="sgw-pin"><div class="sgw-media"><div class="sgw-stack">';
     for (var j = 0; j < ITEMS.length; j++) html += '<div class="sgw-m" data-i="' + j + '"></div>';
-    html += '</div><div class="sgw-h" role="heading" aria-level="2">Who<br>we are</div></div><div class="sgw-side"><ol class="sgw-list">';
+    html += '</div><div class="sgw-h" role="heading" aria-level="2">Who we are</div></div><div class="sgw-side"><ol class="sgw-list">';
     for (j = 0; j < ITEMS.length; j++) html += '<li data-i="' + j + '"><span class="sgw-n">' + (j + 1) + '</span>' + ITEMS[j].t + '</li>';
     html += '</ol><div class="sgw-foot"><div class="sgw-ps">';
     for (j = 0; j < ITEMS.length; j++) html += '<p class="sgw-p" data-i="' + j + '">' + ITEMS[j].p + '</p>';
