@@ -1,4 +1,4 @@
-/* whatweare 1.6.8: homepage "What we are" as a scroll story (desktop + phone).
+/* whatweare 1.6.9: homepage "What we are" as a scroll story (desktop + phone).
    Reuses the section's own videos/photo. Full-bleed media. Each line: the background swaps cream/red, its video fades in, its sentence rises in. */
 (function(){
   if (location.pathname !== '/') return;
@@ -118,9 +118,13 @@
     /* cursor follower: desktop mouse only */
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
       var fol = document.createElement('div'); fol.className = 'sgw-cur'; fol.setAttribute('aria-hidden', 'true'); sec.appendChild(fol);
-      sec.addEventListener('mousemove', function(e){ fol.style.transform = 'translate(' + (e.clientX + 14) + 'px,' + (e.clientY + 14) + 'px)'; fol.classList.add('on'); });
-      sec.addEventListener('mouseleave', function(){ fol.classList.remove('on'); });
-      window.addEventListener('scroll', function(){ if (!sec.matches(':hover')) fol.classList.remove('on'); }, { passive: true });
+      /* follows the cursor here and in the questions section below; charcoal outside this section */
+      var zones = [sec, document.querySelector('body>.section-10')].filter(Boolean);
+      zones.forEach(function(z){
+        z.addEventListener('mousemove', function(e){ fol.style.transform = 'translate(' + (e.clientX + 14) + 'px,' + (e.clientY + 14) + 'px)'; fol.style.color = z === sec ? '' : '#353330'; fol.classList.add('on'); });
+        z.addEventListener('mouseleave', function(){ fol.classList.remove('on'); });
+      });
+      window.addEventListener('scroll', function(){ if (!zones.some(function(z){ return z.matches(':hover'); })) fol.classList.remove('on'); }, { passive: true });
     }
     var raf = 0;
     window.addEventListener('scroll', function(){ if (!raf) raf = requestAnimationFrame(function(){ raf = 0; update(); }); }, { passive: true });
