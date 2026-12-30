@@ -105,3 +105,8 @@ function run(){[].forEach.call(document.querySelectorAll('[data-bclistingid]'),f
 run();document.addEventListener('DOMContentLoaded',run);addEventListener('load',run);setTimeout(run,2500);setTimeout(run,6000)})();
 /* Product photo gallery on phones: start below the fixed header instead of under it. */
 (function(){function h(){if(!document.querySelector('.hat-gallery'))return;var b=0;[].forEach.call(document.querySelectorAll('.w-nav'),function(n){var r=n.getBoundingClientRect();if(r.height>0&&getComputedStyle(n).position=='fixed'&&r.bottom>b&&r.bottom<200)b=r.bottom});if(b)document.documentElement.style.setProperty('--sg-hdr',Math.round(b)+'px')}h();document.addEventListener('DOMContentLoaded',h);addEventListener('load',h);addEventListener('resize',h);setTimeout(h,1500)})();
+
+/* Review tracking: tell Klaviyo when a product review is posted, so the thank-you code goes out after the review. */
+(function(){var last=0;function go(fm){try{if(!fm)return;var t=fm.querySelector('textarea[class*="supersparks-comment-input"]'),r=fm.querySelector('input[name="star-radio"]:checked');if(!t||!r||!t.value.replace(/\s+/g,''))return;var now=Date.now();if(now-last<15000)return;last=now;var p={Product:(document.title||'').split('|')[0].replace(/\s+$/,''),Rating:+r.value,Page:location.pathname};var k=window.klaviyo||window._learnq;if(k&&k.push)k.push(['track','Submitted Review',p])}catch(e){}}
+document.addEventListener('submit',function(e){var f=e.target;if(f&&f.querySelector&&f.querySelector('[class*="supersparks-comment-input"]'))go(f)},true);
+document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('[class*="supersparks-comment-submit"]');if(b)go(b.closest('form'))},true)})();
