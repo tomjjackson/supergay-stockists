@@ -76,8 +76,14 @@ function row(name,card,col){var g=document.createElement('div');g.className='sg-
 function btn(g,t,fn){var b=document.createElement('button');b.type='button';var ab=AB[nm(t)];b.textContent=ab||t;if(ab){b.className='sg-size-c';b.setAttribute('aria-label',t)}b.addEventListener('click',fn);g.appendChild(b);return b}
 function mark(b,on){on=on?'true':'false';if(b.getAttribute('aria-pressed')!==on)b.setAttribute('aria-pressed',on)}
 function watch(root,e){if(e.__sgw)return;e.__sgw=new MutationObserver(function(){sync(root)});e.__sgw.observe(e,{attributes:true,attributeFilter:['aria-pressed'],subtree:true})}
+var PH={'444899':{d:'white',n:'Supergay T-shirt in ',black:'6b31d46094fc1eadd7d7eb86_1344de81-ef5f-46d5-9e8f-5d9a006bc178.jpg'},'3556411':{d:'black',n:'Gay & Exciting T-shirt in ',white:'6b31d521f599b861e023aa8e_fb2441c3-2aec-4abc-8507-b2052f75a908.jpg'},'11142158':{d:'moss',n:'Farm to Disco hat in ',butter:'6b31c7e8ebc60962cb9a85e2_fda5314f-6681-454b-b75b-2b9bdf0a2785.jpg','blue jean':'6b31c7ebe974e63f21e6c3a1_1e1fc608-195b-41b2-825d-c32e75b12e0d.jpg'}};
+function photo(root,c){var P=PH[root.getAttribute('data-bclistingid')];if(!P||root.__ph===c)return;var w=root.parentNode,sl=null;while(w&&w!==document.body&&!(sl=w.querySelector('.slider-4')))w=w.parentNode;if(!sl)return;root.__ph=c;var u=P[c]?'https://cdn.prod.website-files.com/673cc17624930ee75a6e01c1/'+P[c]:'',im=sl.querySelector('img');
+if(im){if(!im.__o)im.__o={s:im.getAttribute('src'),ss:im.getAttribute('srcset'),a:im.alt};if(u){im.removeAttribute('srcset');im.src=u;im.alt=P.n+c.replace(/\b[a-z]/g,function(x){return x.toUpperCase()})}else{if(im.__o.ss)im.setAttribute('srcset',im.__o.ss);im.src=im.__o.s;im.alt=im.__o.a}return}
+var f=sl.querySelector('.w-slide');if(!f)return;f.style.backgroundImage=u?'url("'+u+'")':'';var d=sl.querySelector('.w-slider-dot');if(d&&!d.classList.contains('w-active')){var a=sl.closest('a');var nf=function(e){e.preventDefault()};if(a)a.addEventListener('click',nf);d.click();if(a)a.removeEventListener('click',nf)}}
+function dflt(root,s,os,ps,combo){var P=PH[root.getAttribute('data-bclistingid')];if(!P||root.__phd)return;root.__phd=1;var i=-1,k;if(combo){var cur=ps[s.selectedIndex]||ps[0];i=find(ps,cur.s,P.d)}else for(k=0;k<os.length;k++)if(nm(os[k].textContent)==P.d)i=k;if(i>-1)put(s,os[i].value)}
 function sync(root){var s=sel(root);if(!s){drop(root);return}
 var os=[].slice.call(s.options),ps=os.map(two),combo=ps.every(Boolean),e=ext(root),card=!root.classList.contains('ap-select-pdp'),g=root.__sgsize;
+if(card)dflt(root,s,os,ps,combo);
 if(!combo&&e){var eb=[].map.call(e.querySelectorAll('button'),function(b){return nm(b.textContent)});
 if(os.every(function(o){return eb.indexOf(nm(o.textContent))>-1})){if(g){g.remove();root.__sgsize=null}root.classList.add('sg-sized');watch(root,e);var pc=pressed(e),t=os.filter(function(o){return nm(o.textContent)==pc})[0];if(t)put(s,t.value);hide(s);return}e=null}
 if(!combo&&os.length>4){drop(root);return}
@@ -89,9 +95,9 @@ else{var seenC={},seenS={};if(!e){var rc=row('Color',card,1);ps.forEach(function
 var rs=row('Size',card);ps.forEach(function(p){if(seenS[p.s])return;seenS[p.s]=1;var b=btn(rs,p.st,function(){pick(root,p.s,null)});b.__s=p.s});g.appendChild(rs)}
 if(card)root.insertBefore(g,root.firstChild);else root.parentNode.insertBefore(g,root);root.__sgsize=g;root.classList.add('sg-sized')}
 hide(s);
-if(!combo){[].forEach.call(g.querySelectorAll('button'),function(b){mark(b,b.__v===s.value)});return}
+if(!combo){[].forEach.call(g.querySelectorAll('button'),function(b){mark(b,b.__v===s.value)});if(card&&s.selectedIndex>-1)photo(root,nm(os[s.selectedIndex].textContent));return}
 var cur=ps[s.selectedIndex]||ps[0];if(e){watch(root,e);var want=pressed(e);if(want&&want!=cur.c){var i=find(ps,cur.s,want);if(i>-1){put(s,os[i].value);cur=ps[i]}}}
-[].forEach.call(g.querySelectorAll('button'),function(b){mark(b,b.__s?b.__s==cur.s:b.__c==cur.c)})}
+[].forEach.call(g.querySelectorAll('button'),function(b){mark(b,b.__s?b.__s==cur.s:b.__c==cur.c)});if(card)photo(root,cur.c)}
 function find(ps,sz,c){for(var i=0;i<ps.length;i++)if(ps[i].s==sz&&ps[i].c==c)return i;return -1}
 function pick(root,sz,c){var s=sel(root);if(!s)return;var ps=[].map.call(s.options,two),cur=ps[s.selectedIndex]||ps[0];if(!cur)return;var e=ext(root);var i=find(ps,sz||cur.s,c||(e&&pressed(e))||cur.c);if(i>-1)put(s,s.options[i].value);sync(root)}
 function hide(s){if(s.tabIndex!==-1)s.tabIndex=-1;if(s.getAttribute('aria-hidden')!=='true')s.setAttribute('aria-hidden','true');if(!s.__sgl){s.__sgl=1;s.addEventListener('change',function(){var r=s.closest('[data-bclistingid]');if(r)setTimeout(function(){sync(r)},0)})}}
