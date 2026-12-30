@@ -84,7 +84,7 @@ if(!combo&&os.length>4){drop(root);return}
 if(combo&&e){var en=[].map.call(e.querySelectorAll('button'),function(b){return nm(b.textContent)});if(!ps.every(function(p){return en.indexOf(p.c)>-1}))e=null}
 var key=(combo?'c':'s')+(e?'e':'')+'|'+os.map(function(o){return o.value}).join('|');
 if(!g||g.__key!=key||!g.isConnected){if(g)g.remove();g=document.createElement('div');g.className='sg-var';g.__key=key;
-if(!combo){var lab=s.closest('.accelpay-dropdown').querySelector('.accelpay-dropdown-label');var r=row((lab&&lab.textContent.trim())||'Size',card);os.forEach(function(o){var b=btn(r,o.textContent.trim(),function(){var c=sel(root);if(c)put(c,b.__v);sync(root)});b.__v=o.value});g.appendChild(r)}
+if(!combo){var lab=s.closest('.accelpay-dropdown').querySelector('.accelpay-dropdown-label');var ln=lab&&lab.textContent.trim(),isz=os.every(function(o){return AB[nm(o.textContent)]}),r=row(ln||(isz?'Size':'Color'),card,!ln&&!isz);os.forEach(function(o){var b=btn(r,o.textContent.trim(),function(){var c=sel(root);if(c)put(c,b.__v);sync(root)});b.__v=o.value});g.appendChild(r)}
 else{var seenC={},seenS={};if(!e){var rc=row('Color',card,1);ps.forEach(function(p){if(seenC[p.c])return;seenC[p.c]=1;var b=btn(rc,p.ct,function(){pick(root,null,p.c)});b.__c=p.c});g.appendChild(rc)}
 var rs=row('Size',card);ps.forEach(function(p){if(seenS[p.s])return;seenS[p.s]=1;var b=btn(rs,p.st,function(){pick(root,p.s,null)});b.__s=p.s});g.appendChild(rs)}
 if(card)root.insertBefore(g,root.firstChild);else root.parentNode.insertBefore(g,root);root.__sgsize=g;root.classList.add('sg-sized')}
