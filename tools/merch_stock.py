@@ -27,10 +27,11 @@ def hat_ok(reply):
 
 
 def shirt_ok(product):
-    got = {}
+    got = {}  # Printify lists every color of the blank shirt; only the color being sold is switched on
     for v in product['variants']:
+        if not v['is_enabled']: continue
         for part in v['title'].split('/'):
-            if part.strip().upper() in SIZES: got[part.strip().upper()] = bool(v['is_available'] and v['is_enabled'])
+            if part.strip().upper() in SIZES: got[part.strip().upper()] = bool(v['is_available'])
     return {s: got.get(s, False) for s in SIZES}
 
 
