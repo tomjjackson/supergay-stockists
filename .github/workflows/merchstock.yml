@@ -1,0 +1,23 @@
+name: Merch stock check
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '11,41 * * * *'
+permissions:
+  contents: write
+concurrency: merch-stock
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u tools/merch_stock.py
+        env:
+          PRINTIFY_TOKEN: ${{ secrets.PRINTIFY_TOKEN }}
+      - if: always()
+        run: |
+          git config user.name "supergay-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add merch_stock.json
+          git diff --cached --quiet || (git commit -m "Merch stock changed" && git pull --rebase && git push)
